@@ -1,0 +1,22 @@
+# CS6135 HW4: Global Routing README
+StudentID: 314553038  
+Name: 楊沁瑜
+
+## How to Compile
+
+1.  `cd src/`
+
+2.  Run `make` to compile the program.  
+    This will create the executable file ****`hw4`**** in the `bin/` directory.
+3.  Run `make clean` to remove the executable and all object files.
+
+
+## How to Execute
+
+The program must be run with three arguments: input txt, and output out.
+
+Command Format:
+`./hw3 <input file> <output file>`
+
+Example:
+`$./hw3 ../testcase/public1.txt ../output/public1.out`
