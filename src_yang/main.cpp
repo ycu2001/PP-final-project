@@ -139,9 +139,10 @@ class Router {
     // Routing helpers
     void initUsage();
     static int manhattan(const Point &a, const Point &b);
-    std::vector<Point> buildLShape(const Point &a, const Point &b, bool horizFirst) const;
+    std::vector<Point> buildZShape(const Point &a, const Point &b, bool horizOuter,
+                                   int split) const;
     double pathCost(const std::vector<Point> &path) const;
-    std::vector<Point> bestLShapePath(const Net &net) const;
+    std::vector<Point> bestZShapePath(const Net &net) const;
     std::vector<Point> routeAStar(const Point &start, const Point &goal, double overflowWeight,
                                   double congestionWeight) const;
     std::vector<Point> shortestPathNoOverflow(const Point &start, const Point &goal) const;
@@ -161,7 +162,7 @@ class Router {
     bool usesOverflow(const Net &net, const std::unordered_set<EdgeKey, EdgeHash> &over) const;
 
     void initialRoute();
-    void rerouteLShape(int rounds);
+    void rerouteZShape(int rounds);
     void mazeImprove(int rounds);
     void optimizeWirelength(int rounds);
 
@@ -239,7 +240,8 @@ void Router::initUsage() {
     vHistory.assign(std::max(0, height - 1), std::vector<int>(width, 0));
 }
 
-std::vector<Point> Router::buildLShape(const Point &a, const Point &b, bool horizFirst) const {
+std::vector<Point> Router::buildZShape(const Point &a, const Point &b, bool horizOuter,
+                                       int split) const {
     std::vector<Point> path;
     path.push_back(a);
     Point cur = a;
@@ -257,12 +259,14 @@ std::vector<Point> Router::buildLShape(const Point &a, const Point &b, bool hori
         }
     };
 
-    if (horizFirst) {
-        stepX(b.x);
+    if (horizOuter) {
+        stepX(split);
         stepY(b.y);
+        stepX(b.x);
     } else {
-        stepY(b.y);
+        stepY(split);
         stepX(b.x);
+        stepY(b.y);
     }
     return path;
 }
@@ -300,12 +304,33 @@ double Router::pathCost(const std::vector<Point> &path) const {
     return cost;
 }
 
-std::vector<Point> Router::bestLShapePath(const Net &net) const {
-    auto p1 = buildLShape(net.src, net.dst, true);
-    auto p2 = buildLShape(net.src, net.dst, false);
-    double c1 = pathCost(p1);
-    double c2 = pathCost(p2);
-    return (c1 <= c2) ? p1 : p2;
+std::vector<Point> Router::bestZShapePath(const Net &net) const {
+    std::vector<Point> best;
+    double bestCost = std::numeric_limits<double>::infinity();
+    for (bool horizOuter : {true, false}) {
+        const int start = horizOuter ? net.src.x : net.src.y;
+        const int end = horizOuter ? net.dst.x : net.dst.y;
+        const int distance = std::abs(end - start);
+        // A shortest Z path needs at least two edges on its outer axis.
+        // For adjacent pins, a split at an endpoint gives the shortest degenerate path.
+        for (int numerator : {1, 2, 3}) {
+            const int offset = distance >= 2
+                                   ? std::max(1, std::min(distance - 1,
+                                                          (distance * numerator) / 4))
+                                   : 0;
+            const int split = start + (end >= start ? offset : -offset);
+            auto candidate = buildZShape(net.src, net.dst, horizOuter, split);
+            const double cost = pathCost(candidate);
+            if (cost < bestCost) {
+                bestCost = cost;
+                best = std::move(candidate);
+            }
+            if (distance < 2) {
+                break;
+            }
+        }
+    }
+    return best;
 }
 
 std::vector<Segment> Router::compressPath(const std::vector<Point> &pts) {
@@ -576,7 +601,7 @@ std::vector<Point> Router::shortestPathNoOverflow(const Point &start, const Poin
 }
 
 void Router::initialRoute() {
-    StageTimer timer("Initial L-shape routing");
+    StageTimer timer("Initial Z-shape routing");
     std::vector<int> order(nets.size());
     for (std::size_t i = 0; i < nets.size(); ++i) {
         order[i] = static_cast<int>(i);
@@ -587,7 +612,7 @@ void Router::initialRoute() {
 
     for (int idx : order) {
         Net &net = nets[idx];
-        auto path = bestLShapePath(net);
+        auto path = bestZShapePath(net);
         net.path = path;
         net.segments = compressPath(path);
         net.wirelength = pathLength(path);
@@ -595,14 +620,14 @@ void Router::initialRoute() {
     }
 }
 
-void Router::rerouteLShape(int rounds) {
-    StageTimer timer("L-shape routing total");
+void Router::rerouteZShape(int rounds) {
+    StageTimer timer("Z-shape routing total");
     for (int r = 0; r < rounds; ++r) {
         auto over = collectOverflowEdges();
         if (over.empty()) {
             return;
         }
-        StageTimer roundTimer("L-shape round " + std::to_string(r + 1));
+        StageTimer roundTimer("Z-shape round " + std::to_string(r + 1));
         std::vector<int> candidates;
         for (std::size_t i = 0; i < nets.size(); ++i) {
             if (usesOverflow(nets[i], over)) {
@@ -615,7 +640,7 @@ void Router::rerouteLShape(int rounds) {
         for (int idx : candidates) {
             Net &net = nets[idx];
             addUsage(net.path, -1);
-            auto path = bestLShapePath(net);
+            auto path = bestZShapePath(net);
             if (path.empty()) {
                 path = net.path;
             }
@@ -625,7 +650,7 @@ void Router::rerouteLShape(int rounds) {
             addUsage(path, 1);
         }
         auto overCount = collectOverflowEdges().size();
-        std::cout << "After L-shape round " << (r + 1) << ":\n";
+        std::cout << "After Z-shape round " << (r + 1) << ":\n";
         std::cout << "[overflow]: " << overCount << '\n';
     }
 }
@@ -651,7 +676,7 @@ void Router::mazeImprove(int rounds) {
             double overflowWeight = 80.0 + 5.0 * roundIndex;
             auto path = routeAStar(net.src, net.dst, overflowWeight, 0.3);
             if (path.empty()) {
-                path = bestLShapePath(net);
+                path = bestZShapePath(net);
             }
             net.path = path;
             net.segments = compressPath(path);
@@ -672,7 +697,7 @@ void Router::mazeImprove(int rounds) {
 }
 
 void Router::optimizeWirelength(int rounds) {
-    StageTimer timer("Wirelength optimization total (BFS / L-shape / A*)");
+    StageTimer timer("Wirelength optimization total (BFS / Z-shape / A*)");
     for (int r = 0; r < rounds; ++r) {
         StageTimer roundTimer("Length optimization round " + std::to_string(r + 1));
         bool improved = false;
@@ -723,7 +748,7 @@ void Router::optimizeWirelength(int rounds) {
             accepted = attemptPath(shortestPathNoOverflow(net.src, net.dst), "BFS");
             
             if (!accepted) {
-                accepted = attemptPath(bestLShapePath(net), "L-shape");
+                accepted = attemptPath(bestZShapePath(net), "Z-shape");
             }
             if (!accepted) {
                 auto path = routeAStar(net.src, net.dst, /*overflowWeight*/ 300.0,
@@ -757,7 +782,7 @@ void Router::route() {
     std::cout << "After initial route:\n";
     std::cout << "[overflow]: " << overInitial << '\n';
     std::cout << "[wirelength]: " << totalWirelength() << '\n';
-    rerouteLShape(4);
+    rerouteZShape(4);
     {
         StageTimer timer("Maze routing total");
         int maxMaze = 5;
