@@ -305,19 +305,18 @@ double Router::pathCost(const std::vector<Point> &path) const {
 }
 
 std::vector<Point> Router::bestZShapePath(const Net &net) const {
+    if (net.src.x == net.dst.x || net.src.y == net.dst.y) {
+        return buildZShape(net.src, net.dst, true, net.src.x);
+    }
+
     std::vector<Point> best;
     double bestCost = std::numeric_limits<double>::infinity();
     for (bool horizOuter : {true, false}) {
         const int start = horizOuter ? net.src.x : net.src.y;
         const int end = horizOuter ? net.dst.x : net.dst.y;
         const int distance = std::abs(end - start);
-        // A shortest Z path needs at least two edges on its outer axis.
-        // For adjacent pins, a split at an endpoint gives the shortest degenerate path.
-        for (int numerator : {1, 2, 3}) {
-            const int offset = distance >= 2
-                                   ? std::max(1, std::min(distance - 1,
-                                                          (distance * numerator) / 4))
-                                   : 0;
+        // A split strictly between the pins gives two nonempty outer legs.
+        for (int offset = 1; offset < distance; ++offset) {
             const int split = start + (end >= start ? offset : -offset);
             auto candidate = buildZShape(net.src, net.dst, horizOuter, split);
             const double cost = pathCost(candidate);
@@ -325,10 +324,16 @@ std::vector<Point> Router::bestZShapePath(const Net &net) const {
                 bestCost = cost;
                 best = std::move(candidate);
             }
-            if (distance < 2) {
-                break;
-            }
         }
+    }
+    if (best.empty()) {
+        // Diagonally adjacent pins have no interior split. Try both L paths.
+        auto verticalFirst = buildZShape(net.src, net.dst, true, net.src.x);
+        auto horizontalFirst = buildZShape(net.src, net.dst, true, net.dst.x);
+        if (pathCost(verticalFirst) <= pathCost(horizontalFirst)) {
+            return verticalFirst;
+        }
+        return horizontalFirst;
     }
     return best;
 }
