@@ -1,0 +1,15 @@
+host cmpt046 (Intel(R) Core(TM) i5-10500 CPU @ 3.10GHz), 12 cpus
+  activespin/public3: done (1 distinct checksum)
+  activespin/public4: done (1 distinct checksum)
+  activespin/L8: done (1 distinct checksum)
+  activespin/L16: done (1 distinct checksum)
+  activespin/L64: done (1 distinct checksum)
+activespin: 102 s -> /net/gcs/114/314553017/Final/PP-final-project/results/exp_activespin.csv [OK]
+public1 [Check] Z-shape winner mismatches vs sequential: 0
+identical
+public2 [Check] Z-shape winner mismatches vs sequential: 0
+identical
+public3 [Check] Z-shape winner mismatches vs sequential: 0
+identical
+public4 [Check] Z-shape winner mismatches vs sequential: 0
+identical

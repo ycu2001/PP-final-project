@@ -1,0 +1,4 @@
+# build outputs and routing results (regenerated)
+bin/
+output/
+__pycache__/

@@ -1,0 +1,11 @@
+# compiled PDF lives at the repository root; LaTeX intermediates
+*.pdf
+!figures/*.pdf
+*.aux
+*.log
+*.blg
+*.bbl
+*.out
+*.synctex.gz
+*.fdb_latexmk
+*.fls

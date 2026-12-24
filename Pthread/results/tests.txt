@@ -1,0 +1,11 @@
+host: cmpt047.hpc.cc.cs.nctu.edu.tw  cpus: 12
+done public1
+done public2
+done public3
+done public4
+done syn_congested
+done syn_uniform
+done syn_rect_overflow
+done syn_tiny
+done syn_long
+passed 126, failed 0

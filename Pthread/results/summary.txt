@@ -1,0 +1,99 @@
+== threads
+{'case': 'public1', '--seq': 2.144, '-t 1': 2.149, '-t 2': 1.979, '-t 4': 1.714, '-t 6': 1.683, '-t 12': 2.098, '-t 6 --batch 0': 2.109}
+{'case': 'public2', '--seq': 71.51, '-t 1': 71.739, '-t 2': 57.962, '-t 4': 52.093, '-t 6': 53.065, '-t 12': 51.27, '-t 6 --batch 0': 47.471}
+{'case': 'public3', '--seq': 244.169, '-t 1': 243.067, '-t 2': 171.009, '-t 4': 129.328, '-t 6': 117.81, '-t 12': 129.525, '-t 6 --batch 0': 134.366}
+{'case': 'public4', '--seq': 672.117, '-t 1': 673.24, '-t 2': 473.459, '-t 4': 342.013, '-t 6': 312.769, '-t 12': 357.948, '-t 6 --batch 0': 345.873}
+== breakdown
+{'case': 'public2', 'config': '-t 1', 'pre': 71.739, 'initial': 26.929, 'reroute': 44.239, 'zeval': 16.05, 'intra_par': 0.0, 'phase1': nan, 'phase2': nan, 'big': nan, 'spec_nets': '', 'conf': '', 'changed': '', 'par_nets': '0'}
+{'case': 'public2', 'config': '-t 6', 'pre': 53.065, 'initial': 29.309, 'reroute': 23.351, 'zeval': 6.365, 'intra_par': 6.259, 'phase1': 12.849, 'phase2': 11.98, 'big': 8.708, 'spec_nets': '82593', 'conf': '6547', 'changed': '1264', 'par_nets': '1418'}
+{'case': 'public2', 'config': '-t 6 --batch 0', 'pre': 47.471, 'initial': 26.374, 'reroute': 20.647, 'zeval': 13.511, 'intra_par': 6.26, 'phase1': nan, 'phase2': nan, 'big': nan, 'spec_nets': '', 'conf': '', 'changed': '', 'par_nets': '1418'}
+{'case': 'public3', 'config': '-t 1', 'pre': 243.067, 'initial': 98.059, 'reroute': 144.112, 'zeval': 63.826, 'intra_par': 0.0, 'phase1': nan, 'phase2': nan, 'big': nan, 'spec_nets': '', 'conf': '', 'changed': '', 'par_nets': '0'}
+{'case': 'public3', 'config': '-t 6', 'pre': 117.81, 'initial': 73.625, 'reroute': 43.984, 'zeval': 17.802, 'intra_par': 17.576, 'phase1': 29.611, 'phase2': 17.357, 'big': 22.945, 'spec_nets': '164234', 'conf': '6655', 'changed': '1129', 'par_nets': '3790'}
+{'case': 'public3', 'config': '-t 6 --batch 0', 'pre': 134.366, 'initial': 87.534, 'reroute': 46.481, 'zeval': 43.009, 'intra_par': 17.689, 'phase1': nan, 'phase2': nan, 'big': nan, 'spec_nets': '', 'conf': '', 'changed': '', 'par_nets': '3790'}
+{'case': 'public4', 'config': '-t 1', 'pre': 673.24, 'initial': 245.203, 'reroute': 427.309, 'zeval': 283.755, 'intra_par': 0.0, 'phase1': nan, 'phase2': nan, 'big': nan, 'spec_nets': '', 'conf': '', 'changed': '', 'par_nets': '0'}
+{'case': 'public4', 'config': '-t 6', 'pre': 312.769, 'initial': 152.584, 'reroute': 158.641, 'zeval': 76.649, 'intra_par': 75.728, 'phase1': 57.511, 'phase2': 41.978, 'big': 100.426, 'spec_nets': '313163', 'conf': '15755', 'changed': '2773', 'par_nets': '15383'}
+{'case': 'public4', 'config': '-t 6 --batch 0', 'pre': 345.873, 'initial': 178.41, 'reroute': 170.056, 'zeval': 129.964, 'intra_par': 72.817, 'phase1': nan, 'phase2': nan, 'big': nan, 'spec_nets': '', 'conf': '', 'changed': '', 'par_nets': '15383'}
+== netlen
+{'case': 'L2', 't1': 220.881, '-t 2': 161.626, '-t 4': 133.194, '-t 6': 124.192, '-t 12': 135.636, '-t 6 --batch 0': 142.528, '-t 12 --batch 0': 132.947}
+{'case': 'L4', 't1': 268.009, '-t 2': 179.608, '-t 4': 138.24, '-t 6': 123.588, '-t 12': 134.932, '-t 6 --batch 0': 138.794, '-t 12 --batch 0': 125.106}
+{'case': 'L8', 't1': 158.179, '-t 2': 129.269, '-t 4': 122.974, '-t 6': 114.92, '-t 12': 163.412, '-t 6 --batch 0': 163.064, '-t 12 --batch 0': 162.552}
+{'case': 'L16', 't1': 353.088, '-t 2': 262.056, '-t 4': 190.362, '-t 6': 199.497, '-t 12': 263.585, '-t 6 --batch 0': 356.156, '-t 12 --batch 0': 363.512}
+{'case': 'L32', 't1': 323.342, '-t 2': 232.524, '-t 4': 202.876, '-t 6': 220.478, '-t 12': 298.209, '-t 6 --batch 0': 270.386, '-t 12 --batch 0': 333.057}
+{'case': 'L64', 't1': 262.561, '-t 2': 157.914, '-t 4': 100.031, '-t 6': 100.567, '-t 12': 110.897, '-t 6 --batch 0': 102.951, '-t 12 --batch 0': 108.356}
+{'case': 'L128', 't1': 250.324, '-t 2': 138.366, '-t 4': 80.525, '-t 6': 60.389, '-t 12': 65.0, '-t 6 --batch 0': 84.764, '-t 12 --batch 0': 64.129}
+{'case': 'L256', 't1': 383.407, '-t 2': 202.786, '-t 4': 110.761, '-t 6': 108.171, '-t 12': 80.665, '-t 6 --batch 0': 108.473, '-t 12 --batch 0': 80.354}
+== sched
+cases ['public4', 'L64', 'L16']
+{'config': '1 thread', 'public4': 677.453, 'L64': 266.738, 'L16': 354.492}
+{'config': 'static', 'public4': 344.509, 'L64': 102.073, 'L16': 359.216}
+{'config': 'cyclic', 'public4': 349.214, 'L64': 100.457, 'L16': 360.398}
+{'config': 'dynamic, chunk 1', 'public4': 338.923, 'L64': 109.655, 'L16': 359.855}
+{'config': 'dynamic, chunk 4', 'public4': 340.988, 'L64': 100.252, 'L16': 359.808}
+{'config': 'dynamic, chunk 16', 'public4': 345.776, 'L64': 104.925, 'L16': 357.054}
+{'config': 'dynamic, chunk 64', 'public4': 417.107, 'L64': 201.053, 'L16': 358.539}
+{'config': 'static + pinned', 'public4': 343.471, 'L64': 104.073, 'L16': 362.324}
+{'config': 'static, pthread_barrier', 'public4': 752.343, 'L64': 547.881, 'L16': 356.722}
+{'config': 'default + pthread_barrier', 'public4': 1023.499, 'L64': 554.272, 'L16': 389.784}
+== batch
+{'case': 'public3', 'batch': 2, 'pre': 158.289, 'conflict': 0.004749668132162561, 'changed': 0.0010656306706774976}
+{'case': 'public3', 'batch': 4, 'pre': 150.95, 'conflict': 0.01108804062570404, 'changed': 0.002167678452910839}
+{'case': 'public3', 'batch': 8, 'pre': 140.499, 'conflict': 0.017688176626033586, 'changed': 0.003178391806812231}
+{'case': 'public3', 'batch': 16, 'pre': 125.492, 'conflict': 0.027564328945285387, 'changed': 0.004846743061728997}
+{'case': 'public3', 'batch': 32, 'pre': 125.589, 'conflict': 0.040521451100259384, 'changed': 0.006874337835040247}
+{'case': 'public3', 'batch': 64, 'pre': 129.051, 'conflict': 0.05845318265401805, 'changed': 0.00989441893883118}
+{'case': 'public3', 'batch': 128, 'pre': 126.056, 'conflict': 0.08152392318277579, 'changed': 0.014552406931573243}
+{'case': 'public3', 'batch': 256, 'pre': 130.786, 'conflict': 0.11045824859651474, 'changed': 0.02187732138290488}
+{'case': 'public3', 'batch': 1024, 'pre': 136.672, 'conflict': 0.18613685351388873, 'changed': 0.046634679786158775}
+{'case': 'public4', 'batch': 2, 'pre': 424.737, 'conflict': 0.005091317929488122, 'changed': 0.0011434704007256885}
+{'case': 'public4', 'batch': 4, 'pre': 406.092, 'conflict': 0.012313351811876509, 'changed': 0.0026504362043198917}
+{'case': 'public4', 'batch': 8, 'pre': 356.665, 'conflict': 0.021477701636852493, 'changed': 0.004310867857530607}
+{'case': 'public4', 'batch': 16, 'pre': 308.342, 'conflict': 0.03391205219007354, 'changed': 0.006386450506605187}
+{'case': 'public4', 'batch': 32, 'pre': 336.602, 'conflict': 0.050309263865782355, 'changed': 0.00885481362740809}
+{'case': 'public4', 'batch': 64, 'pre': 332.055, 'conflict': 0.07275763739649958, 'changed': 0.012329042703001312}
+{'case': 'public4', 'batch': 128, 'pre': 331.438, 'conflict': 0.10056424290225857, 'changed': 0.01691770739199714}
+{'case': 'public4', 'batch': 256, 'pre': 340.367, 'conflict': 0.13350555461532812, 'changed': 0.023102984707644263}
+{'case': 'public4', 'batch': 1024, 'pre': 350.661, 'conflict': 0.20988750267432615, 'changed': 0.04453591260781127}
+{'case': 'L8', 'batch': 2, 'pre': 200.093, 'conflict': 0.00024, 'changed': 5e-05}
+{'case': 'L8', 'batch': 4, 'pre': 207.491, 'conflict': 0.000705, 'changed': 0.00015}
+{'case': 'L8', 'batch': 8, 'pre': 147.465, 'conflict': 0.00157, 'changed': 0.00029}
+{'case': 'L8', 'batch': 16, 'pre': 129.706, 'conflict': 0.00338, 'changed': 0.00072}
+{'case': 'L8', 'batch': 32, 'pre': 118.3, 'conflict': 0.006965, 'changed': 0.001425}
+{'case': 'L8', 'batch': 64, 'pre': 117.148, 'conflict': 0.01419, 'changed': 0.003095}
+{'case': 'L8', 'batch': 128, 'pre': 114.587, 'conflict': 0.02856, 'changed': 0.006215}
+{'case': 'L8', 'batch': 256, 'pre': 116.93, 'conflict': 0.055825, 'changed': 0.01266}
+{'case': 'L8', 'batch': 1024, 'pre': 138.731, 'conflict': 0.19981, 'changed': 0.050095}
+== density
+{'case': 'd0.25', 't1': 130.14, 't6': 80.762, 't6intra': 90.234, 't12': 87.296, 'init': 129.802, 'rer': 0.085, 'conflict': 0.03224086381900935, 'overflow': '0'}
+{'case': 'd0.5', 't1': 131.996, 't6': 78.119, 't6intra': 89.395, 't12': 87.724, 'init': 131.627, 'rer': 0.087, 'conflict': 0.031955209384700346, 'overflow': '0'}
+{'case': 'd0.75', 't1': 434.292, 't6': 186.128, 't6intra': 206.95, 't12': 207.849, 'init': 130.553, 'rer': 302.388, 'conflict': 0.03294519360303042, 'overflow': '276'}
+{'case': 'd1.0', 't1': 717.086, 't6': 377.633, 't6intra': 491.148, 't12': 440.205, 'init': 130.677, 'rer': 579.692, 'conflict': 0.013926135928281357, 'overflow': '86334'}
+{'case': 'd1.5', 't1': 774.017, 't6': 467.427, 't6intra': 527.507, 't12': 513.635, 'init': 130.78, 'rer': 631.075, 'conflict': 0.011237299220008613, 'overflow': '344166'}
+{'case': 'd2.0', 't1': 783.171, 't6': 461.968, 't6intra': 539.604, 't12': 526.485, 'init': 131.159, 'rer': 640.076, 'conflict': 0.011146859683206712, 'overflow': '564469'}
+== gridsize
+{'case': 'g128', 't1': 8.738, 't6': 6.344, 't12': 6.092}
+{'case': 'g256', 't1': 61.816, 't6': 39.557, 't12': 43.548}
+{'case': 'g512', 't1': 287.99, 't6': 128.227, 't12': 147.326}
+{'case': 'g1024', 't1': 1436.058, 't6': 489.815, 't12': 533.378}
+== fullflow
+{'case': 'public2', 'ORIG': {'initial_ms': 68.199, 'reroute_ms': 67.049, 'routing_ms': 156.9, 'total_ms': 217.089}, '-t 1': {'initial_ms': 26.713, 'reroute_ms': 44.931, 'routing_ms': 94.049, 'total_ms': 161.501}, '-t 6': {'initial_ms': 25.526, 'reroute_ms': 21.135, 'routing_ms': 63.824, 'total_ms': 135.024}, '-t 12': {'initial_ms': 31.69, 'reroute_ms': 18.867, 'routing_ms': 66.903, 'total_ms': 137.693}}
+{'case': 'public3', 'ORIG': {'initial_ms': 289.514, 'reroute_ms': 221.84, 'routing_ms': 622.19, 'total_ms': 766.803}, '-t 1': {'initial_ms': 100.125, 'reroute_ms': 145.525, 'routing_ms': 354.537, 'total_ms': 531.285}, '-t 6': {'initial_ms': 74.621, 'reroute_ms': 44.24, 'routing_ms': 210.134, 'total_ms': 380.543}, '-t 12': {'initial_ms': 89.992, 'reroute_ms': 37.03, 'routing_ms': 212.357, 'total_ms': 384.35}}
+{'case': 'public4', 'ORIG': {'initial_ms': 922.78, 'reroute_ms': 1044.197, 'routing_ms': 4301.624, 'total_ms': 4546.579}, '-t 1': {'initial_ms': 243.564, 'reroute_ms': 427.541, 'routing_ms': 2885.82, 'total_ms': 3182.101}, '-t 6': {'initial_ms': 153.266, 'reroute_ms': 159.118, 'routing_ms': 2493.563, 'total_ms': 2782.8}, '-t 12': {'initial_ms': 184.559, 'reroute_ms': 167.618, 'routing_ms': 2520.379, 'total_ms': 2818.825}}
+== activespin
+{'case': 'public4', 't1': 674.682, 't6 spin-1': 312.157, 't6 spin2000': 361.75, 't6 spin20000': 317.73, 't6 spin200000': 298.446, 't6 --batch 0 spin-1': 337.35, 't6 --batch 0 spin2000': 368.717, 't6 --batch 0 spin20000': 364.222, 't6 --batch 0 spin200000': 347.855, 't12 spin-1': 368.775, 't12 spin2000': 650.576, 't12 spin20000': 357.988, 't12 spin200000': 355.955, 't12 --batch 0 spin-1': 463.484, 't12 --batch 0 spin2000': 468.953, 't12 --batch 0 spin20000': 345.377, 't12 --batch 0 spin200000': 350.312}
+{'case': 'public3', 't1': 243.895, 't6 spin-1': 118.843, 't6 spin2000': 137.263, 't6 spin20000': 117.416, 't6 spin200000': 120.478, 't6 --batch 0 spin-1': 133.957, 't6 --batch 0 spin2000': 135.133, 't6 --batch 0 spin20000': 141.676, 't6 --batch 0 spin200000': 132.188, 't12 spin-1': 132.823, 't12 spin2000': 232.777, 't12 spin20000': 130.038, 't12 spin200000': 130.793, 't12 --batch 0 spin-1': 178.654, 't12 --batch 0 spin2000': 153.903, 't12 --batch 0 spin20000': 125.812, 't12 --batch 0 spin200000': 131.273}
+{'case': 'L16', 't1': 354.813, 't6 spin-1': 200.441, 't6 spin2000': 269.951, 't6 spin20000': 194.247, 't6 spin200000': 198.062, 't6 --batch 0 spin-1': 393.145, 't6 --batch 0 spin2000': 356.787, 't6 --batch 0 spin20000': 359.04, 't6 --batch 0 spin200000': 362.978, 't12 spin-1': 274.959, 't12 spin2000': 449.236, 't12 spin20000': 271.187, 't12 spin200000': 270.0, 't12 --batch 0 spin-1': 604.118, 't12 --batch 0 spin2000': 356.934, 't12 --batch 0 spin20000': 357.717, 't12 --batch 0 spin200000': 359.271}
+{'case': 'L8', 't1': 159.089, 't6 spin-1': 114.396, 't6 spin2000': 154.517, 't6 spin20000': 117.934, 't6 spin200000': 112.779, 't6 --batch 0 spin-1': 188.817, 't6 --batch 0 spin2000': 163.151, 't6 --batch 0 spin20000': 162.272, 't6 --batch 0 spin200000': 164.259, 't12 spin-1': 169.394, 't12 spin2000': 282.116, 't12 spin20000': 158.144, 't12 spin200000': 160.723, 't12 --batch 0 spin-1': 274.869, 't12 --batch 0 spin2000': 163.414, 't12 --batch 0 spin20000': 163.889, 't12 --batch 0 spin200000': 164.901}
+{'case': 'L64', 't1': 262.118, 't6 spin-1': 107.428, 't6 spin2000': 116.398, 't6 spin20000': 99.741, 't6 spin200000': 83.564, 't6 --batch 0 spin-1': 98.009, 't6 --batch 0 spin2000': 92.657, 't6 --batch 0 spin20000': 100.868, 't6 --batch 0 spin200000': 101.882, 't12 spin-1': 110.082, 't12 spin2000': 202.624, 't12 spin20000': 111.254, 't12 spin200000': 110.498, 't12 --batch 0 spin-1': 108.711, 't12 --batch 0 spin2000': 211.374, 't12 --batch 0 spin20000': 108.908, 't12 --batch 0 spin200000': 109.338}
+== profile_breakdown
+{'case': 'public4', 'stage': 'initial', 'config': '-t 1 --profile', 'total': 250.9, 'eval': 223.5, 'sync': 0.0, 'verify': 0.0, 'recompute': 0.0, 'commit': 10.6, 'scan_nets': 0.0, 'scan_edges': 0.0, 'other': 16.8, 'nets': '267929', 'spec_nets': '0', 'conflicts': '0', 'big_nets': '0'}
+{'case': 'public4', 'stage': 'initial', 'config': '-t 6 --profile', 'total': 161.4, 'eval': 62.5, 'sync': 23.1, 'verify': 5.8, 'recompute': 8.2, 'commit': 20.7, 'scan_nets': 0.0, 'scan_edges': 0.0, 'other': 25.8, 'nets': '267929', 'spec_nets': '258802', 'conflicts': '12677', 'big_nets': '8165'}
+{'case': 'public4', 'stage': 'initial', 'config': '-t 6 --batch 0 --profile', 'total': 185.0, 'eval': 136.3, 'sync': 4.3, 'verify': 0.0, 'recompute': 0.0, 'commit': 11.3, 'scan_nets': 0.0, 'scan_edges': 0.0, 'other': 17.3, 'nets': '267929', 'spec_nets': '0', 'conflicts': '0', 'big_nets': '8165'}
+{'case': 'public4', 'stage': 'reroute', 'config': '-t 1 --profile', 'total': 429.8, 'eval': 149.5, 'sync': 0.0, 'verify': 0.0, 'recompute': 0.0, 'commit': 15.5, 'scan_nets': 259.5, 'scan_edges': 1.9, 'other': 3.5, 'nets': '62496', 'spec_nets': '0', 'conflicts': '0', 'big_nets': '0'}
+{'case': 'public4', 'stage': 'reroute', 'config': '-t 6 --profile', 'total': 161.7, 'eval': 42.9, 'sync': 9.1, 'verify': 2.2, 'recompute': 4.1, 'commit': 16.1, 'scan_nets': 80.2, 'scan_edges': 2.4, 'other': 4.6, 'nets': '62496', 'spec_nets': '54361', 'conflicts': '3078', 'big_nets': '7218'}
+{'case': 'public4', 'stage': 'reroute', 'config': '-t 6 --batch 0 --profile', 'total': 168.9, 'eval': 65.8, 'sync': 4.8, 'verify': 0.0, 'recompute': 0.0, 'commit': 16.5, 'scan_nets': 76.0, 'scan_edges': 2.2, 'other': 3.3, 'nets': '62496', 'spec_nets': '0', 'conflicts': '0', 'big_nets': '7218'}
+{'case': 'newblue7', 'stage': 'initial', 'config': '-t 1 --profile', 'total': 612.3, 'eval': 491.9, 'sync': 0.0, 'verify': 0.0, 'recompute': 0.0, 'commit': 36.9, 'scan_nets': 0.0, 'scan_edges': 0.0, 'other': 83.3, 'nets': '1096588', 'spec_nets': '0', 'conflicts': '0', 'big_nets': '0'}
+{'case': 'newblue7', 'stage': 'initial', 'config': '-t 6 --profile', 'total': 502.3, 'eval': 169.0, 'sync': 77.1, 'verify': 21.8, 'recompute': 45.8, 'commit': 78.4, 'scan_nets': 0.0, 'scan_edges': 0.0, 'other': 111.3, 'nets': '1096588', 'spec_nets': '1082259', 'conflicts': '68088', 'big_nets': '13453'}
+{'case': 'newblue7', 'stage': 'initial', 'config': '-t 6 --batch 0 --profile', 'total': 590.1, 'eval': 451.1, 'sync': 12.1, 'verify': 0.0, 'recompute': 0.0, 'commit': 37.9, 'scan_nets': 0.0, 'scan_edges': 0.0, 'other': 84.3, 'nets': '1096588', 'spec_nets': '0', 'conflicts': '0', 'big_nets': '13453'}
+{'case': 'newblue7', 'stage': 'reroute', 'config': '-t 1 --profile', 'total': 866.2, 'eval': 17.0, 'sync': 0.0, 'verify': 0.0, 'recompute': 0.0, 'commit': 4.9, 'scan_nets': 840.2, 'scan_edges': 2.9, 'other': 1.2, 'nets': '23830', 'spec_nets': '0', 'conflicts': '0', 'big_nets': '0'}
+{'case': 'newblue7', 'stage': 'reroute', 'config': '-t 6 --profile', 'total': 284.6, 'eval': 6.6, 'sync': 119.0, 'verify': 0.8, 'recompute': 4.2, 'commit': 4.8, 'scan_nets': 144.3, 'scan_edges': 3.2, 'other': 1.5, 'nets': '23830', 'spec_nets': '23086', 'conflicts': '3692', 'big_nets': '636'}
+{'case': 'newblue7', 'stage': 'reroute', 'config': '-t 6 --batch 0 --profile', 'total': 277.0, 'eval': 16.0, 'sync': 112.1, 'verify': 0.0, 'recompute': 0.0, 'commit': 5.2, 'scan_nets': 138.5, 'scan_edges': 3.0, 'other': 1.2, 'nets': '23830', 'spec_nets': '0', 'conflicts': '0', 'big_nets': '636'}

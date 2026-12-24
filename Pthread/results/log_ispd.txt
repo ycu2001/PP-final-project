@@ -1,0 +1,11 @@
+host cmpt050 (Intel(R) Core(TM) i5-10500 CPU @ 3.10GHz), 12 cpus
+  ispd/newblue5_z16: done (1 distinct checksum)
+  ispd/newblue7_z16: done (1 distinct checksum)
+  ispd/newblue5: done (1 distinct checksum)
+  ispd/newblue7: done (1 distinct checksum)
+ispd: 296 s -> /net/gcs/114/314553017/Final/PP-final-project/results/exp_ispd.csv [OK]
+  ispdfull/newblue5_z16: done (1 distinct checksum)
+  ispdfull/newblue7_z16: done (1 distinct checksum)
+  ispdfull/newblue5: done (1 distinct checksum)
+  ispdfull/newblue7: done (1 distinct checksum)
+ispdfull: 100 s -> /net/gcs/114/314553017/Final/PP-final-project/results/exp_ispdfull.csv [OK]

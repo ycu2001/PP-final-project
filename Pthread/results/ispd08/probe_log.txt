@@ -1,0 +1,280 @@
+host=cmpt047.hpc.cc.cs.nctu.edu.tw Sun Dec 20 08:15:07 PM CST 2026
+               total        used        free      shared  buff/cache   available
+Mem:              11           0           5           0           6          10
+### ispd08_newblue5_z16 pre t1(--seq)
+[overflow]: 0
+[Time analys] Pre-routing total (initial + Z-shape reroute): 294.650 ms
+[Pre-routing] overflow edges=0 overflow sum=0 wirelength=1762151
+[Check] No overflow edges detected.
+[Time analys] Final overflow check: 0.530 ms
+[Checksum] 0xd0e5ec5d0c3c5efc
+[Z-eval] nets=37258 candidates=1687635 time=255.795 ms
+[Time analys] Total execution: 399.832 ms
+[time] wall=0.42s maxrss=36MB rc=0
+exit=0
+### ispd08_newblue5_z16 pre t6
+[overflow]: 0
+[Time analys] Pre-routing total (initial + Z-shape reroute): 107.649 ms
+[Pre-routing] overflow edges=0 overflow sum=0 wirelength=1762151
+[Check] No overflow edges detected.
+[Time analys] Final overflow check: 0.557 ms
+[Checksum] 0xd0e5ec5d0c3c5efc
+[Z-eval] nets=11218 candidates=1021411 time=50.650 ms | parallel nets=11218 serial nets=0 avg team=4.381 | parallel part=50.015 ms, work par/ser=124296991/0
+[Speculative] windows=814 nets=26040 conflicts=3498 changed=1023 | phase1(par)=18.725 ms phase2(commit)=14.480 ms big nets=68.587 ms
+[Time analys] Total execution: 172.001 ms
+[time] wall=0.18s maxrss=38MB rc=0
+exit=0
+### ispd08_newblue5_z16 pre t12
+[overflow]: 0
+[Time analys] Pre-routing total (initial + Z-shape reroute): 139.912 ms
+[Pre-routing] overflow edges=0 overflow sum=0 wirelength=1762151
+[Check] No overflow edges detected.
+[Time analys] Final overflow check: 0.539 ms
+[Checksum] 0xd0e5ec5d0c3c5efc
+[Z-eval] nets=11218 candidates=1021411 time=61.593 ms | parallel nets=11218 serial nets=0 avg team=6.301 | parallel part=60.714 ms, work par/ser=124296991/0
+[Speculative] windows=814 nets=26040 conflicts=3498 changed=1023 | phase1(par)=26.265 ms phase2(commit)=20.860 ms big nets=86.552 ms
+[Time analys] Total execution: 204.675 ms
+[time] wall=0.21s maxrss=38MB rc=0
+exit=0
+### ispd08_newblue5_z16 pre t6 --check
+[overflow]: 0
+[Time analys] Pre-routing total (initial + Z-shape reroute): 1637.162 ms
+[Pre-routing] overflow edges=0 overflow sum=0 wirelength=1762151
+[Check] No overflow edges detected.
+[Time analys] Final overflow check: 0.560 ms
+[Checksum] 0xd0e5ec5d0c3c5efc
+[Z-eval] nets=11218 candidates=1021411 time=148.579 ms | parallel nets=11218 serial nets=0 avg team=4.381 | parallel part=147.837 ms, work par/ser=124296991/0
+[Speculative] windows=814 nets=26040 conflicts=3498 changed=1023 | phase1(par)=35.394 ms phase2(commit)=236.196 ms big nets=1359.245 ms
+[Check] Z-shape winner mismatches vs sequential: 0
+[Time analys] Total execution: 1701.362 ms
+[time] wall=1.71s maxrss=39MB rc=0
+exit=0
+### ispd08_newblue7_z16 pre t1(--seq)
+[overflow]: 0
+[Time analys] Pre-routing total (initial + Z-shape reroute): 302.391 ms
+[Pre-routing] overflow edges=0 overflow sum=0 wirelength=3203099
+[Check] No overflow edges detected.
+[Time analys] Final overflow check: 0.345 ms
+[Checksum] 0xef6fa2e2aead7d4c
+[Z-eval] nets=95258 candidates=3012583 time=224.712 ms
+[Time analys] Total execution: 530.951 ms
+[time] wall=0.54s maxrss=61MB rc=0
+exit=0
+### ispd08_newblue7_z16 pre t6
+[overflow]: 0
+[Time analys] Pre-routing total (initial + Z-shape reroute): 201.367 ms
+[Pre-routing] overflow edges=0 overflow sum=0 wirelength=3203099
+[Check] No overflow edges detected.
+[Time analys] Final overflow check: 0.314 ms
+[Checksum] 0xef6fa2e2aead7d4c
+[Z-eval] nets=13453 candidates=812352 time=49.591 ms | parallel nets=13453 serial nets=0 avg team=3.129 | parallel part=48.841 ms, work par/ser=54392608/0
+[Speculative] windows=2557 nets=81805 conflicts=24419 changed=12279 | phase1(par)=58.187 ms phase2(commit)=66.616 ms big nets=65.261 ms
+[Time analys] Total execution: 324.105 ms
+[time] wall=0.33s maxrss=63MB rc=0
+exit=0
+### ispd08_newblue7_z16 pre t12
+[overflow]: 0
+[Time analys] Pre-routing total (initial + Z-shape reroute): 284.759 ms
+[Pre-routing] overflow edges=0 overflow sum=0 wirelength=3203099
+[Check] No overflow edges detected.
+[Time analys] Final overflow check: 0.343 ms
+[Checksum] 0xef6fa2e2aead7d4c
+[Z-eval] nets=13453 candidates=812352 time=59.295 ms | parallel nets=13453 serial nets=0 avg team=3.375 | parallel part=58.257 ms, work par/ser=54392608/0
+[Speculative] windows=2557 nets=81805 conflicts=24419 changed=12279 | phase1(par)=86.043 ms phase2(commit)=104.991 ms big nets=81.636 ms
+[Time analys] Total execution: 407.194 ms
+[time] wall=0.41s maxrss=62MB rc=0
+exit=0
+### ispd08_newblue7_z16 pre t6 --check
+[overflow]: 0
+[Time analys] Pre-routing total (initial + Z-shape reroute): 1549.095 ms
+[Pre-routing] overflow edges=0 overflow sum=0 wirelength=3203099
+[Check] No overflow edges detected.
+[Time analys] Final overflow check: 0.333 ms
+[Checksum] 0xef6fa2e2aead7d4c
+[Z-eval] nets=13453 candidates=812352 time=52.240 ms | parallel nets=13453 serial nets=0 avg team=3.129 | parallel part=51.461 ms, work par/ser=54392608/0
+[Speculative] windows=2557 nets=81805 conflicts=24419 changed=12279 | phase1(par)=121.946 ms phase2(commit)=813.968 ms big nets=601.210 ms
+[Check] Z-shape winner mismatches vs sequential: 0
+[Time analys] Total execution: 1671.695 ms
+[time] wall=1.68s maxrss=63MB rc=0
+exit=0
+### ispd08_newblue5 pre t1(--seq)
+[overflow]: 89
+[overflow]: 28
+[overflow]: 20
+[overflow]: 17
+[overflow]: 17
+[Time analys] Pre-routing total (initial + Z-shape reroute): 906.040 ms
+[Pre-routing] overflow edges=17 overflow sum=42 wirelength=3730144
+[Check] Overflow edges: 17
+[Time analys] Final overflow check: 0.555 ms
+[Checksum] 0x8d6c7b04e656ca9c
+[Z-eval] nets=151803 candidates=2268323 time=267.028 ms
+[Time analys] Total execution: 1681.384 ms
+[time] wall=1.69s maxrss=150MB rc=0
+exit=0
+### ispd08_newblue5 pre t6
+[overflow]: 89
+[overflow]: 28
+[overflow]: 20
+[overflow]: 17
+[overflow]: 17
+[Time analys] Pre-routing total (initial + Z-shape reroute): 402.210 ms
+[Pre-routing] overflow edges=17 overflow sum=42 wirelength=3730144
+[Check] Overflow edges: 17
+[Time analys] Final overflow check: 0.555 ms
+[Checksum] 0x8d6c7b04e656ca9c
+[Z-eval] nets=11387 candidates=1040194 time=72.303 ms | parallel nets=11387 serial nets=0 avg team=4.394 | parallel part=71.653 ms, work par/ser=126931008/0
+[Speculative] windows=18503 nets=585068 conflicts=15952 changed=2990 | phase1(par)=86.716 ms phase2(commit)=46.958 ms big nets=90.367 ms
+[Time analys] Total execution: 831.370 ms
+[time] wall=0.84s maxrss=152MB rc=0
+exit=0
+### ispd08_newblue5 pre t12
+[overflow]: 89
+[overflow]: 28
+[overflow]: 20
+[overflow]: 17
+[overflow]: 17
+[Time analys] Pre-routing total (initial + Z-shape reroute): 494.766 ms
+[Pre-routing] overflow edges=17 overflow sum=42 wirelength=3730144
+[Check] Overflow edges: 17
+[Time analys] Final overflow check: 0.566 ms
+[Checksum] 0x8d6c7b04e656ca9c
+[Z-eval] nets=11387 candidates=1040194 time=96.256 ms | parallel nets=11387 serial nets=0 avg team=6.328 | parallel part=95.380 ms, work par/ser=126931008/0
+[Speculative] windows=18503 nets=585068 conflicts=15952 changed=2990 | phase1(par)=162.237 ms phase2(commit)=66.228 ms big nets=121.511 ms
+[Time analys] Total execution: 917.707 ms
+[time] wall=0.93s maxrss=151MB rc=0
+exit=0
+### ispd08_newblue5 pre t6 --check
+[overflow]: 89
+[overflow]: 28
+[overflow]: 20
+[overflow]: 17
+[overflow]: 17
+[Time analys] Pre-routing total (initial + Z-shape reroute): 2057.118 ms
+[Pre-routing] overflow edges=17 overflow sum=42 wirelength=3730144
+[Check] Overflow edges: 17
+[Time analys] Final overflow check: 0.593 ms
+[Checksum] 0x8d6c7b04e656ca9c
+[Z-eval] nets=11387 candidates=1040194 time=153.469 ms | parallel nets=11387 serial nets=0 avg team=4.394 | parallel part=152.756 ms, work par/ser=126931008/0
+[Speculative] windows=18503 nets=585068 conflicts=15952 changed=2990 | phase1(par)=111.895 ms phase2(commit)=394.423 ms big nets=1372.261 ms
+[Check] Z-shape winner mismatches vs sequential: 0
+[Time analys] Total execution: 2482.434 ms
+[time] wall=2.49s maxrss=152MB rc=0
+exit=0
+### ispd08_newblue7 pre t1(--seq)
+[overflow]: 257
+[overflow]: 210
+[overflow]: 202
+[overflow]: 198
+[overflow]: 197
+[Time analys] Pre-routing total (initial + Z-shape reroute): 1468.113 ms
+[Pre-routing] overflow edges=197 overflow sum=4051 wirelength=6366830
+[Check] Overflow edges: 197
+[Time analys] Final overflow check: 0.356 ms
+[Checksum] 0xbff14457a35097ec
+[Z-eval] nets=298307 candidates=4212731 time=262.827 ms
+[Time analys] Total execution: 2698.007 ms
+[time] wall=2.71s maxrss=260MB rc=0
+exit=0
+### ispd08_newblue7 pre t6
+[overflow]: 257
+[overflow]: 210
+[overflow]: 202
+[overflow]: 198
+[overflow]: 197
+[Time analys] Pre-routing total (initial + Z-shape reroute): 748.303 ms
+[Pre-routing] overflow edges=197 overflow sum=4051 wirelength=6366830
+[Check] Overflow edges: 197
+[Time analys] Final overflow check: 0.362 ms
+[Checksum] 0xbff14457a35097ec
+[Z-eval] nets=14089 candidates=846921 time=47.776 ms | parallel nets=14089 serial nets=0 avg team=3.102 | parallel part=46.989 ms, work par/ser=56479885/0
+[Speculative] windows=34731 nets=1105345 conflicts=71780 changed=21554 | phase1(par)=184.539 ms phase2(commit)=131.032 ms big nets=64.229 ms
+[Time analys] Total execution: 1501.611 ms
+[time] wall=1.51s maxrss=261MB rc=0
+exit=0
+### ispd08_newblue7 pre t12
+[overflow]: 257
+[overflow]: 210
+[overflow]: 202
+[overflow]: 198
+[overflow]: 197
+[Time analys] Pre-routing total (initial + Z-shape reroute): 836.949 ms
+[Pre-routing] overflow edges=197 overflow sum=4051 wirelength=6366830
+[Check] Overflow edges: 197
+[Time analys] Final overflow check: 0.361 ms
+[Checksum] 0xbff14457a35097ec
+[Z-eval] nets=14089 candidates=846921 time=61.340 ms | parallel nets=14089 serial nets=0 avg team=3.341 | parallel part=60.281 ms, work par/ser=56479885/0
+[Speculative] windows=34731 nets=1105345 conflicts=71780 changed=21554 | phase1(par)=266.661 ms phase2(commit)=189.596 ms big nets=84.782 ms
+[Time analys] Total execution: 1589.323 ms
+[time] wall=1.60s maxrss=260MB rc=0
+exit=0
+### ispd08_newblue7 pre t6 --check
+[overflow]: 257
+[overflow]: 210
+[overflow]: 202
+[overflow]: 198
+[overflow]: 197
+[Time analys] Pre-routing total (initial + Z-shape reroute): 2417.199 ms
+[Pre-routing] overflow edges=197 overflow sum=4051 wirelength=6366830
+[Check] Overflow edges: 197
+[Time analys] Final overflow check: 0.377 ms
+[Checksum] 0xbff14457a35097ec
+[Z-eval] nets=14089 candidates=846921 time=50.641 ms | parallel nets=14089 serial nets=0 avg team=3.102 | parallel part=49.844 ms, work par/ser=56479885/0
+[Speculative] windows=34731 nets=1105345 conflicts=71780 changed=21554 | phase1(par)=263.582 ms phase2(commit)=1185.487 ms big nets=593.471 ms
+[Check] Z-shape winner mismatches vs sequential: 0
+[Time analys] Total execution: 3173.912 ms
+[time] wall=3.18s maxrss=261MB rc=0
+exit=0
+### ispd08_newblue5_z16 FULL original
+[overflow]: 0
+[overflow]: 0
+Final total overflow: 0
+[Check] No overflow edges detected.
+[Time analys] Final overflow check: 0.527 ms
+[Time analys] Total execution: 1339.128 ms
+[time] wall=1.35s maxrss=30MB rc=0
+exit=0
+### ispd08_newblue5_z16 FULL pthread t6
+[overflow]: 0
+[Time analys] Pre-routing total (initial + Z-shape reroute): 141.602 ms
+[Pre-routing] overflow edges=0 overflow sum=0 wirelength=1762151
+[overflow]: 0
+Final total overflow: 0
+[Check] No overflow edges detected.
+[Time analys] Final overflow check: 0.541 ms
+[Checksum] 0xd0e5ec5d0c3c5efc
+[Z-eval] nets=11218 candidates=1021411 time=79.897 ms | parallel nets=11218 serial nets=0 avg team=4.381 | parallel part=79.050 ms, work par/ser=124296991/0
+[Speculative] windows=814 nets=26040 conflicts=3498 changed=1023 | phase1(par)=17.645 ms phase2(commit)=14.295 ms big nets=103.623 ms
+[Time analys] Total execution: 231.654 ms
+[time] wall=0.24s maxrss=39MB rc=0
+exit=0
+[cmp] ispd08_newblue5_z16 IDENTICAL
+-rw-r--r-- 1 hsiaohsm gcs 3037550 Dec 20 20:15 /tmp/ispd08_71190/ispd08_newblue5_z16.orig
+-rw-r--r-- 1 hsiaohsm gcs 3037550 Dec 20 20:15 /tmp/ispd08_71190/ispd08_newblue5_z16.pt
+### ispd08_newblue7_z16 FULL original
+[overflow]: 0
+[overflow]: 0
+Final total overflow: 0
+[Check] No overflow edges detected.
+[Time analys] Final overflow check: 0.333 ms
+[Time analys] Total execution: 1357.085 ms
+[time] wall=1.36s maxrss=50MB rc=0
+exit=0
+### ispd08_newblue7_z16 FULL pthread t6
+[overflow]: 0
+[Time analys] Pre-routing total (initial + Z-shape reroute): 198.463 ms
+[Pre-routing] overflow edges=0 overflow sum=0 wirelength=3203099
+[overflow]: 0
+Final total overflow: 0
+[Check] No overflow edges detected.
+[Time analys] Final overflow check: 0.333 ms
+[Checksum] 0xef6fa2e2aead7d4c
+[Z-eval] nets=13453 candidates=812352 time=47.805 ms | parallel nets=13453 serial nets=0 avg team=3.129 | parallel part=47.082 ms, work par/ser=54392608/0
+[Speculative] windows=2557 nets=81805 conflicts=24419 changed=12279 | phase1(par)=57.890 ms phase2(commit)=66.433 ms big nets=62.844 ms
+[Time analys] Total execution: 377.853 ms
+[time] wall=0.38s maxrss=62MB rc=0
+exit=0
+[cmp] ispd08_newblue7_z16 IDENTICAL
+-rw-r--r-- 1 hsiaohsm gcs 7680878 Dec 20 20:15 /tmp/ispd08_71190/ispd08_newblue7_z16.orig
+-rw-r--r-- 1 hsiaohsm gcs 7680878 Dec 20 20:15 /tmp/ispd08_71190/ispd08_newblue7_z16.pt
+done Sun Dec 20 08:15:32 PM CST 2026

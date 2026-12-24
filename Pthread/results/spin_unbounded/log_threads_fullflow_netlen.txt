@@ -1,0 +1,19 @@
+host cmpt046 (Intel(R) Core(TM) i5-10500 CPU @ 3.10GHz), 12 cpus
+  threads/public1: done (1 distinct checksum)
+  threads/public2: done (1 distinct checksum)
+  threads/public3: done (1 distinct checksum)
+  threads/public4: done (1 distinct checksum)
+threads: 94 s -> /net/gcs/114/314553017/Final/PP-final-project/results/exp_threads.csv [OK]
+  fullflow/public2: done (1 distinct checksum)
+  fullflow/public3: done (1 distinct checksum)
+  fullflow/public4: done (1 distinct checksum)
+fullflow: 49 s -> /net/gcs/114/314553017/Final/PP-final-project/results/exp_fullflow.csv [OK]
+  netlen/L2: done (1 distinct checksum)
+  netlen/L4: done (1 distinct checksum)
+  netlen/L8: done (1 distinct checksum)
+  netlen/L16: done (1 distinct checksum)
+  netlen/L32: done (1 distinct checksum)
+  netlen/L64: done (1 distinct checksum)
+  netlen/L128: done (1 distinct checksum)
+  netlen/L256: done (1 distinct checksum)
+netlen: 82 s -> /net/gcs/114/314553017/Final/PP-final-project/results/exp_netlen.csv [OK]

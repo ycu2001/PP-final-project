@@ -1,0 +1,24 @@
+host cmpt046 (Intel(R) Core(TM) i5-10500 CPU @ 3.10GHz), 12 cpus
+  density/d0.25: done (1 distinct checksum)
+  density/d0.5: done (1 distinct checksum)
+  density/d0.75: done (1 distinct checksum)
+  density/d1.0: done (1 distinct checksum)
+  density/d1.5: done (1 distinct checksum)
+  density/d2.0: done (1 distinct checksum)
+density: 32 s -> /net/gcs/114/314553017/Final/PP-final-project/results/exp_density.csv [OK]
+  gridsize/g128: done (1 distinct checksum)
+  gridsize/g256: done (1 distinct checksum)
+  gridsize/g512: done (1 distinct checksum)
+  gridsize/g1024: done (1 distinct checksum)
+gridsize: 25 s -> /net/gcs/114/314553017/Final/PP-final-project/results/exp_gridsize.csv [OK]
+  sched/public4: done (1 distinct checksum)
+  sched/L64: done (1 distinct checksum)
+  sched/L16: done (1 distinct checksum)
+sched: 52 s -> /net/gcs/114/314553017/Final/PP-final-project/results/exp_sched.csv [OK]
+  grain/public4: done (1 distinct checksum)
+  grain/L32: done (1 distinct checksum)
+grain: 25 s -> /net/gcs/114/314553017/Final/PP-final-project/results/exp_grain.csv [OK]
+  batch/public3: done (1 distinct checksum)
+  batch/public4: done (1 distinct checksum)
+  batch/L8: done (1 distinct checksum)
+batch: 39 s -> /net/gcs/114/314553017/Final/PP-final-project/results/exp_batch.csv [OK]

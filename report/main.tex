@@ -1,0 +1,613 @@
+%% Parallel Programming Final Project Report, Team 23
+%% ACM sigconf format (9-pt body text is the sigconf default).
+%% Compile: pdflatex + bibtex (Overleaf), or tectonic -X compile main.tex
+\documentclass[sigconf,nonacm]{acmart}
+
+\settopmatter{printacmref=false, printfolios=true}
+\renewcommand\footnotetextcopyrightpermission[1]{}
+
+\usepackage{multirow}
+\usepackage{array}
+\usepackage{tikz}
+\usetikzlibrary{arrows.meta,positioning,calc,decorations.pathreplacing}
+\definecolor{cBlue}{HTML}{2A7AE2}
+\definecolor{cOrange}{HTML}{F07B2C}
+\definecolor{cGreen}{HTML}{0E9F6E}
+\definecolor{cRed}{HTML}{D64545}
+\definecolor{cGrid}{HTML}{D9D9D9}
+
+\newcommand{\x}{\ensuremath{\times}}
+
+\begin{document}
+
+\title{Parallelization and Performance Analysis of the Pre-Routing Stage in Global Routing}
+\subtitle{Parallel Programming Final Project, Team 23}
+
+\author{Hsi-Min Hsiao}
+\affiliation{%
+  \institution{National Yang Ming Chiao Tung University}
+  \department{314553017}
+  \city{Hsinchu}
+  \country{Taiwan}}
+
+\author{Kai-Hsin Chen}
+\affiliation{%
+  \institution{National Yang Ming Chiao Tung University}
+  \department{314551045}
+  \city{Hsinchu}
+  \country{Taiwan}}
+
+\author{Chin-Yu Yang}
+\affiliation{%
+  \institution{National Yang Ming Chiao Tung University}
+  \department{314553038}
+  \city{Hsinchu}
+  \country{Taiwan}}
+
+\renewcommand{\shortauthors}{Hsiao, Chen, and Yang}
+
+\begin{abstract}
+Pattern routing builds the initial solution of a global router, but every
+two-pin net must evaluate many Z-shaped candidate paths against a congestion
+map that changes after each net. We parallelize this pre-routing stage of an
+existing router with Pthreads, OpenMP, and MPI. All three versions evaluate
+one net's candidates in parallel and commit nets in the original order, so
+their outputs are byte-identical to the sequential router. On a 6-core CPU
+they reach up to 2.3\x, 4.1\x, and 3.7\x{} over their own single-thread runs;
+adding sequential tuning, Pthreads runs 3.4--9.6\x{} faster than the original
+program.
+\end{abstract}
+
+\keywords{global routing, pattern routing, Pthreads, OpenMP, MPI, deterministic parallelism}
+
+\maketitle
+
+%% ---------------------------------------------------------------------------
+\section{Introduction}
+
+Global routing is one of the most time-consuming steps of VLSI physical
+design. A modern design has hundreds of thousands to millions of nets; the
+ISPD~2008 benchmark \texttt{newblue7}~\cite{nam2008ispd}, for example, becomes
+1.1~million two-pin nets. Routers such as FastRoute~\cite{pan2007fastroute2,pan2012fastroute}
+first build a fast initial solution with \emph{pattern routing}~\cite{kastner2002pattern},
+which restricts each two-pin net to L- and Z-shaped paths, and only then run
+expensive rip-up and reroute or maze routing on the remaining congestion.
+Z-shapes can place their middle segment at any position inside the net's
+bounding box, so they avoid congestion better than L-shapes, but a $W\times H$
+box has $(W-1)+(H-1)$ Z candidates of length $W+H$ each, i.e.,
+$O((W+H)^2)$ work per net (Figure~\ref{fig:problem}a).
+
+\begin{figure}[t]
+  \centering
+  \begin{tikzpicture}[x=0.62cm,y=0.62cm,
+      pin/.style={circle,fill=black,inner sep=1.6pt},
+      lab/.style={font=\scriptsize}]
+    % ---------------- (a) candidates ----------------
+    \begin{scope}
+      \foreach \gx in {0,...,5} \draw[cGrid] (\gx,-0.4)--(\gx,3.4); \foreach \gy in {0,...,3} \draw[cGrid] (-0.4,\gy)--(5.4,\gy);
+      \draw[gray!70,dashed] (0,0) rectangle (5,3);
+      \foreach \k in {1,3,4}
+        \draw[gray!60,line width=0.6pt] (0,0)--(\k,0)--(\k,3)--(5,3);
+      \draw[gray!60,line width=0.6pt] (0,0)--(0,2)--(5,2)--(5,3);
+      \draw[cBlue,line width=1.6pt] (0,0)--(2,0)--(2,3)--(5,3);
+      \draw[cOrange,line width=1.6pt,dash pattern=on 3pt off 1.5pt] (0,0)--(0,1)--(5,1)--(5,3);
+      \node[pin,label={[lab]left:$S$}] at (0,0) {};
+      \node[pin,label={[lab]right:$T$}] at (5,3) {};
+      \draw[decorate,decoration={brace,mirror,amplitude=3pt}] (0,-0.75)--(5,-0.75)
+        node[midway,below=2pt,lab] {$W=5$};
+      \draw[decorate,decoration={brace,mirror,amplitude=3pt}] (5.75,0)--(5.75,3)
+        node[midway,right=2pt,lab] {$H=3$};
+      \node[lab,cBlue,anchor=west,fill=white,inner sep=1pt] at (2.1,1.6) {HVH};
+      \node[lab,cOrange,anchor=north,fill=white,inner sep=1pt] at (3.5,0.9) {VHV};
+      \node[font=\small] at (2.5,-2.05) {(a) Z candidates of one net};
+    \end{scope}
+    % ---------------- (b) dependency ----------------
+    \begin{scope}[xshift=4.55cm]
+      \foreach \gx in {0,...,5} \draw[cGrid] (\gx,-0.4)--(\gx,3.4); \foreach \gy in {0,...,3} \draw[cGrid] (-0.4,\gy)--(5.4,\gy);
+      \draw[gray!70,dashed] (0,0) rectangle (5,3);
+      \draw[cBlue!45,line width=1.2pt,dash pattern=on 2pt off 2pt] (0,0)--(2,0)--(2,3)--(5,3);
+      \draw[cRed,line width=2.2pt] (2,1)--(2,3);
+      \node[pin,fill=cRed,inner sep=1.3pt] at (2,1) {};
+      \node[pin,fill=cRed,inner sep=1.3pt] at (2,3) {};
+      \node[lab,cRed,anchor=east,align=right,fill=white,inner sep=1pt] at (1.85,1.95) {net $A$\\usage $+1$};
+      \draw[cGreen,line width=1.6pt] (0,0)--(4,0)--(4,3)--(5,3);
+      \node[pin,label={[lab]left:$S_B$}] at (0,0) {};
+      \node[pin,label={[lab]right:$T_B$}] at (5,3) {};
+      \node[lab,cGreen,anchor=west,fill=white,inner sep=1pt] at (4.1,1.4) {new};
+      \node[font=\small] at (2.5,-2.05) {(b) commit order matters};
+    \end{scope}
+  \end{tikzpicture}
+  \caption{(a) A two-pin net from $S$ to $T$ with a $5\times3$ bounding box has
+  $(W-1)+(H-1)=6$ Z candidates (horizontal--vertical--horizontal and
+  vertical--horizontal--vertical); each uses $W+H=8$ grid edges. (b) Example of
+  the sequential dependency: after net $A$ commits, its edges are more
+  expensive, so net $B$ can pick a different candidate (green) than it would
+  have without $A$ (dashed blue).}
+  \label{fig:problem}
+\end{figure}
+
+This stage is hard to parallelize because it is sequential by definition:
+each net chooses its path using the edge usage committed by all earlier nets.
+Routing several nets at once changes what each net sees and therefore the
+result (Figure~\ref{fig:problem}b). Prior parallel routers either accept a different (but still good)
+result, as in multithreaded routers that route nets concurrently~\cite{liu2013nctugr},
+or move the work to a GPU~\cite{liu2023fastgr,xiao2026instantgr}.
+
+Our goal is narrower and stricter: speed up the pre-routing stage of an
+existing sequential router on a multicore CPU \emph{without changing a single
+routing decision}. Each team member implemented one programming model. Our
+contributions are:
+\begin{itemize}
+  \item a common scheme, ``evaluate in parallel, commit in order,'' implemented
+        in Pthreads, OpenMP, and MPI, all byte-identical to the original;
+  \item two exact optimizations in the Pthreads version: speculative batching
+        of small nets and a parallel scan for nets to reroute;
+  \item a comparison of the three versions on public and ISPD~2008 cases that
+        explains their speedups through work per synchronization, profiling,
+        and the choice of baseline.
+\end{itemize}
+
+%% ---------------------------------------------------------------------------
+\section{Proposed Solution}
+
+\subsection{Router and Scope}
+We start from an existing sequential global router (\texttt{src\_yang},
+provided by C.-Y.~Yang). Its flow is: parse the input; \emph{initial Z
+routing}; four rounds of \emph{Z reroute}; maze routing (A*); wirelength
+optimization; output. Our scope is the first two routing steps, which we call
+the \emph{pre-routing} stage. The later steps stay sequential.
+
+\textbf{Initial routing} sorts nets by Manhattan length, longest first, and for
+each net picks the cheapest Z candidate, then \emph{commits} it: the path is
+stored and the usage of every edge on it is increased by one. If a net has no
+Z candidate, the two L paths are compared; a straight net has one path.
+
+\textbf{Each reroute round} collects the overflowed edges ($u>c$), scans all
+nets for those whose path uses one, sorts them longest first, and for each
+such net rips up the old path (usage $-1$), picks the best Z again, and commits
+it.
+
+\subsection{Cost Model and Correctness Requirement}
+For an edge with current usage $u$ and capacity $c$, the cost of using it is
+\begin{equation}
+  \textit{cost}(u,c) = 1 + 3\,\frac{u+1}{c} + 15\,\max(0,\,u+1-c),
+\end{equation}
+and a path costs the sum over its edges. The router replaces the best
+candidate only if the new cost is strictly lower, so ties go to the candidate
+with the smallest index in enumeration order (horizontal-first Zs, then
+vertical-first Zs).
+
+We require every parallel version to produce \textbf{output files that are
+byte-identical} to the original program. This is stricter than ``the same
+overflow and wirelength'': every net must pick the same candidate. Two rules
+follow. First, nets must still be committed one by one in the original order.
+Second, every candidate's cost must be bit-identical and ties must be broken
+by the smallest index.
+
+\subsection{Common Scheme: Evaluate in Parallel, Commit in Order}
+Within one net the candidates are independent: during evaluation they only
+\emph{read} the usage map. All three versions therefore parallelize inside a
+net:
+\begin{enumerate}
+  \item split the net's candidates among workers (threads or ranks);
+  \item each worker computes its local best as a pair (cost, index);
+  \item reduce to the lexicographic minimum of (cost, index), which reproduces
+        the sequential tie-breaking;
+  \item commit the winner (usage $+1$) and move to the next net.
+\end{enumerate}
+Usage is written only in step 4, after all workers have finished, so the
+evaluation needs no locks. The versions differ in how they split the work,
+how they reduce, how cheaply they synchronize per net, and what else they
+parallelize (Figure~\ref{fig:scheme}, Table~\ref{tab:versions}).
+
+\begin{figure}[t]
+  \centering
+  \begin{tikzpicture}[font=\scriptsize,
+      box/.style={draw,rounded corners=2pt,minimum height=0.55cm,align=center,inner sep=2pt},
+      wk/.style={box,minimum width=1.55cm,fill=cBlue!12,draw=cBlue},
+      arr/.style={-{Stealth[length=4pt]},semithick}]
+    \node[box,minimum width=7.4cm,fill=gray!8] (net) {net $i$: candidates $0,1,\dots,n-1$ \quad(usage map is read-only)};
+    \foreach \j/\r in {0/0--1,1/2--3,2/4--5,3/6--7} {
+      \node[wk] (w\j) at ($(net.south west)+(0.95+1.83*\j,-0.85)$) {worker $\j$\\cand.\ \r};
+      \node[box,minimum width=1.55cm] (b\j) at ($(w\j)+(0,-0.95)$) {local best\\(cost, index)};
+      \draw[arr] (net.south -| w\j) -- (w\j);
+      \draw[arr] (w\j) -- (b\j);
+    }
+    \node[box,minimum width=7.4cm,fill=cOrange!15,draw=cOrange] (red) at ($(net)+(0,-3.05)$)
+      {reduce: minimum (cost, index) \quad ties $\rightarrow$ smallest index};
+    \foreach \j in {0,...,3} \draw[arr] (b\j) -- (b\j |- red.north);
+    \node[box,minimum width=7.4cm,fill=cGreen!15,draw=cGreen] (com) at ($(red)+(0,-0.9)$)
+      {commit the winner: usage $+1$ \quad (one writer, original net order)};
+    \draw[arr] (red) -- (com);
+    \draw[arr] (com.east) -- ++(0.3,0) |- node[pos=0.25,right,align=left] {next\\net\\$i{+}1$} (net.east);
+  \end{tikzpicture}
+  \caption{The scheme shared by all three versions, shown for one net with
+  8 candidates and 4 workers. Workers are threads (Pthreads, OpenMP) or ranks
+  (MPI). Only the commit writes the usage map, so evaluation needs no locks,
+  and the result equals the sequential router's.}
+  \label{fig:scheme}
+\end{figure}
+
+\begin{table}[t]
+  \caption{How each version implements the common scheme.}
+  \label{tab:versions}
+  \small
+  \begin{tabular}{@{}l>{\raggedright\arraybackslash}p{0.27\columnwidth}>{\raggedright\arraybackslash}p{0.29\columnwidth}>{\raggedright\arraybackslash}p{0.2\columnwidth}@{}}
+    \toprule
+     & Split & Reduce & Extra \\
+    \midrule
+    OpenMP   & \texttt{omp for}, static & \texttt{critical}, once per thread & -- \\
+    MPI      & cyclic over ranks & \texttt{Allreduce} + \texttt{MINLOC} & -- \\
+    Pthreads & static blocks, spin pool & per-thread slots, main thread & batching, parallel scan \\
+    \bottomrule
+  \end{tabular}
+\end{table}
+
+%% ---------------------------------------------------------------------------
+\section{How Parallelization Is Done}
+
+\subsection{OpenMP (K.-H. Chen)}
+The OpenMP version~\cite{openmp52} changes one function, \texttt{bestZShapePath}, which both
+initial routing and the reroute call for every net. The rest of the router is
+untouched, so one thread behaves like the original program.
+
+\textbf{One flat candidate loop.} The original enumerates candidates in two
+nested loops (horizontal-first, then vertical-first). We flatten them into a
+single index $0,\dots,n-1$, where the first $n_H$ indices are the
+horizontal-first Zs and the rest the vertical-first Zs. The index order equals
+the original enumeration order, so it can serve as the tie-breaker, and a
+single loop is easy to split among threads.
+
+\textbf{Parallel region per net.} Every net with at least one Z candidate opens
+\texttt{\#pragma omp parallel}, and the candidate loop is a
+\texttt{\#pragma omp for nowait} with static scheduling. Each thread builds
+and prices its own candidates and keeps a thread-local best
+(cost, index, path). The loop body only reads the usage maps, so there are no
+shared writes in the hot loop.
+
+\textbf{Merge with one critical section per thread.} After its share, each
+thread enters \texttt{\#pragma omp critical} once and replaces the shared best
+if its local cost is lower, or equal with a smaller index. We cannot use
+\texttt{reduction(min:cost)} because it returns only the minimum cost, not
+which candidate achieved it or its path. The \texttt{nowait} removes the
+barrier after the loop, since threads go straight to the critical section; the
+implicit barrier at the end of the parallel region guarantees that all
+threads have merged before the function returns.
+
+\textbf{Main challenge.} Because each thread keeps only its own best, merging
+by cost alone can pick a different path from the sequential scan when two
+threads find candidates with equal cost: the winner would depend on which
+thread enters the critical section first. Comparing (cost, index) and keeping
+the smaller index on ties makes the result identical. Straight nets return before the parallel region, but
+all other nets open one without a size threshold, so small nets pay the full
+fork/join cost (Section~\ref{sec:results}).
+
+\subsection{MPI (C.-Y. Yang)}
+\textbf{Replicated data.} In the MPI version~\cite{mpi40}, every rank reads the input and keeps the full grid,
+all nets, and its own copy of the usage maps. All ranks execute the same
+initial routing and reroute loops in the same order.
+
+\textbf{Cyclic candidate distribution.} For each net, candidate $i$ is
+evaluated by rank $i \bmod P$, where $P$ is the number of ranks. Each rank
+scans its candidates and keeps a local best (cost, index). Nets with only one
+candidate are evaluated by every rank without communication.
+
+\textbf{One collective per net.} The ranks combine their local bests with a
+single \texttt{MPI\_Allreduce} on an \texttt{MPI\_DOUBLE\_INT} pair with
+\texttt{MPI\_MINLOC}. \texttt{MINLOC} returns the smallest cost and, on a tie,
+the smallest index, which matches the sequential rule. Every rank receives the
+winning index; the rank that owns it already has the path, and the others
+rebuild it from the index.
+
+\textbf{Identical replicas without broadcasting usage.} Because every rank
+learns the same winner, every rank commits the same path to its own usage
+maps, and the replicas stay identical. The only communication in pre-routing
+is therefore one \texttt{Allreduce} per multi-candidate net. After
+pre-routing, rank~0 alone performs maze routing, wirelength optimization, and
+output.
+
+\textbf{Main challenge.} While rank~0 runs the long sequential stages, the
+other ranks wait in \texttt{MPI\_Bcast}. This wait is a busy wait, and the
+idle ranks slowed rank~0 down during sequential routing. We tested a
+non-blocking \texttt{MPI\_Ibcast} with periodic sleeping to reduce this
+interference.
+
+\subsection{Pthreads (H.-M. Hsiao)}
+\textbf{Sequential tuning first.} The original builds a full path for every
+candidate before pricing it. We instead sum each Z's cost along its three
+segments and build only the winner. The per-edge formula and summation order
+are unchanged, and we compile with \texttt{-ffp-contract=off} so the compiler
+cannot fuse multiply-adds, which would round differently. One thread is
+already 1.7--4.6\x{} faster than the original. All Pthreads speedups below use
+this tuned single-thread run as the baseline.
+
+\textbf{Persistent spin pool for big nets.} The threads are created once. To
+start a net, the main thread writes one atomic control word holding a job
+number and the team size $k$. Workers spin on it, evaluate a static block of
+candidates, write their local best to their own 64-byte slot, and increment an
+atomic counter. The main thread evaluates a block itself, waits for the
+counter, and reduces (cost, index). The team size is
+$k=\min(T,\,n,\,\textit{work}/1024)$ with $\textit{work}=n(W+H)$; if $k=1$
+the net is evaluated on the calling thread. Idle workers sleep on a
+condition variable after about 1~ms of spinning, so they do not steal cores
+from sequential stages.
+
+\textbf{Exact speculative batching for small nets.} Most nets are too small to
+split. Up to 32 consecutive small nets form a window. In phase~1 the threads
+route whole nets of the window in parallel against the usage at the start of
+the window. In phase~2 the main thread commits them in the original order; if
+an earlier net of the window changed any edge inside a net's bounding box,
+that net is recomputed. This is exact because Z and L candidates only use
+edges inside the bounding box. Changed edges are marked with per-edge window
+stamps, plus per-row and per-column stamps that let the check skip clean rows.
+
+\textbf{Parallel overflow-net scan.} Before each reroute round, the threads
+split the net array into contiguous blocks, each thread lists the nets in its
+block that use an overflowed edge, and the lists are concatenated in thread
+order. The result is the same list as the sequential scan, built without
+locks.
+
+%% ---------------------------------------------------------------------------
+\section{Experimental Methodology}
+
+\textbf{Platform.} All runs use compute nodes of the NYCU parallel programming
+cluster: an Intel Core i5-10500 with 6 cores and 12 hardware threads and 12~GB
+of RAM, with the whole node allocated to one Slurm job. No GPU is used. All
+versions are built with GCC~12.2; the MPI version uses Open~MPI~4.1.4. We use
+1, 2, 3, 4, 5, 6, 8, 10, and 12 threads or ranks.
+
+\textbf{Inputs.} Table~\ref{tab:cases} lists the test cases: four public cases
+from a physical design course assignment, and \texttt{newblue5} and
+\texttt{newblue7} from the ISPD~2008 global routing contest~\cite{nam2008ispd}.
+The \texttt{\_z16} variants keep only the nets with at least 16 Z candidates,
+which isolates heavy nets.
+
+\begin{table}[t]
+  \caption{Test cases and the original program's pre-routing time.}
+  \label{tab:cases}
+  \small
+  \begin{tabular}{lrrr}
+    \toprule
+    Case & Grid & Nets & Original (ms) \\
+    \midrule
+    public1      & 33\x27   & 2,244     & 3 \\
+    public2      & 103\x104 & 74,810    & 135 \\
+    public3      & 277\x277 & 160,356   & 512 \\
+    public4      & 236\x237 & 267,929   & 1,969 \\
+    newblue5     & 637\x640 & 595,440   & 1,996 \\
+    newblue5\_z16 & 637\x640 & 37,258   & 1,288 \\
+    newblue7     & 488\x490 & 1,096,588 & 2,528 \\
+    newblue7\_z16 & 488\x490 & 95,258   & 1,228 \\
+    \bottomrule
+  \end{tabular}
+\end{table}
+
+\textbf{Metrics.} We measure the wall time of pre-routing (initial routing
+plus the four reroute rounds) with the program's own stage timers. Each
+configuration runs 5 times in shuffled order; we report the mean, and speedup
+is the ratio of means against the same program on 1 thread or rank. We also
+compare against the original sequential program. The Pthreads parameter
+sweeps use the median of 3 runs.
+
+\textbf{Correctness.} Every output was compared with the original program.
+OpenMP: every run (8 cases \x{} 9 thread counts \x{} 5 runs) is
+byte-identical. MPI: every rank count gives the same SHA-256 as 1 rank, and 1
+and 6 ranks are byte-identical to the original on all 8 cases. Pthreads: 126
+output comparisons over public and synthetic cases under 14 configurations
+all pass, and a \texttt{--check} mode that recomputes every net with the
+original algorithm reports 0 mismatches.
+
+%% ---------------------------------------------------------------------------
+\section{Experimental Results}
+\label{sec:results}
+
+\begin{figure*}[t]
+  \centering
+  \includegraphics[width=0.78\textwidth]{figures/compare_total_speedup.pdf}
+  \caption{Pre-routing speedup of each version over its own 1-thread / 1-rank
+  run. The shaded region is beyond the 6 physical cores.}
+  \label{fig:speedup}
+\end{figure*}
+
+\begin{figure*}[t]
+  \centering
+  \includegraphics[width=0.78\textwidth]{figures/compare_reroute_speedup.pdf}
+  \caption{Speedup of the Z reroute rounds alone. Only Pthreads parallelizes
+  the overflow-net scan. The \texttt{\_z16} cases have no overflow after
+  initial routing, so they do not reroute.}
+  \label{fig:reroute}
+\end{figure*}
+
+\subsection{Speedup and Scalability}
+Figure~\ref{fig:speedup} and Table~\ref{tab:speedup} show the speedup of each
+version over its own single-thread run. Three patterns stand out.
+
+\emph{All versions peak at 6 threads}, the number of physical cores. Hardware
+threads 7--12 share those cores and give no further gain; MPI drops the most
+(newblue7: 1.26\x{} at 6 ranks, 0.82\x{} at 12).
+
+\emph{Work per net decides the speedup.} On the \texttt{\_z16} cases, where
+every net is heavy, OpenMP and MPI reach 4.13\x{} and 3.70\x. On
+\texttt{public1}, whose nets are tiny, OpenMP and MPI become slower than
+sequential, because the per-net fork/join or collective costs more than the
+work it distributes.
+
+\emph{Pthreads is the most stable on full designs.} On newblue5 and newblue7,
+which contain mostly small nets, Pthreads gives 2.29\x{} and 1.94\x{} because
+speculative batching also parallelizes the small nets and the overflow scan
+is parallel. It gains less on the \texttt{\_z16} cases, which we explain next.
+
+\begin{table}[t]
+  \caption{Pre-routing speedup at 6 threads / ranks, relative to each
+  version's own 1-thread run and to the original program.}
+  \label{tab:speedup}
+  \small
+  \begin{tabular}{l rrr rrr}
+    \toprule
+     & \multicolumn{3}{c}{vs.\ own 1 thread} & \multicolumn{3}{c}{vs.\ original} \\
+    \cmidrule(lr){2-4}\cmidrule(lr){5-7}
+    Case & Pth. & OMP & MPI & Pth. & OMP & MPI \\
+    \midrule
+    public4       & 2.15 & 2.38 & 2.27 & 6.3 & 2.3 & 2.3 \\
+    newblue5      & 2.29 & 1.93 & 1.68 & 5.1 & 1.9 & 1.7 \\
+    newblue5\_z16 & 2.12 & 4.13 & 3.70 & 9.6 & 4.1 & 3.7 \\
+    newblue7      & 1.94 & 1.50 & 1.26 & 3.4 & 1.4 & 1.3 \\
+    newblue7\_z16 & 1.47 & 3.24 & 2.80 & 6.1 & 3.1 & 2.8 \\
+    \bottomrule
+  \end{tabular}
+\end{table}
+
+\subsection{Comparison with the Sequential Baseline}
+The right half of Table~\ref{tab:speedup} compares wall time with the
+original program. Here Pthreads is 3.4--9.6\x{} faster, against
+1.4--4.1\x{} for OpenMP and 1.3--3.7\x{} for MPI. On newblue5\_z16, Pthreads on
+\emph{one} thread (282~ms) already beats OpenMP on six (318~ms).
+
+The two views disagree because of the baseline. The original builds a path
+for every candidate; that allocation is perfectly parallel work, which makes
+OpenMP's and MPI's relative speedups high. Pthreads removed it first, so its
+baseline is 1.7--4.6\x{} faster and its remaining serial part (sorting,
+ordered commit) is a larger fraction. By Amdahl's law its relative speedup is
+lower even though its wall time is much lower. A speedup is only meaningful
+together with its baseline, and optimizing the sequential code first was worth
+more than any single parallel technique here.
+
+\subsection{Where the Time Goes}
+
+\textbf{Reroute.} Profiling the Pthreads version on newblue7 at 1 thread
+showed that 97\% of reroute time (840 of 866~ms) is the scan for nets that use
+overflowed edges, not Z evaluation: all 1.1~M paths are checked, but few nets
+are actually rerouted. Only Pthreads parallelizes this scan, so its reroute
+speedup at 6 threads is 3.16\x{}, against 1.05\x{} for OpenMP and 0.96\x{}
+for MPI (Figure~\ref{fig:reroute}). Profiling before parallelizing found the
+real bottleneck.
+
+\textbf{Initial routing.} At 6 threads, 51\% of Pthreads' initial-routing time
+on newblue7 is still serial: sorting 1.1~M nets, the ordered commit, and
+recomputing conflicting nets. Parallelizing the sort could change the order
+of nets with equal length and thus the result, so we did not do it.
+
+\subsection{Efficiency and Synchronization Cost}
+Parallel efficiency at 6 threads (speedup$/6$) is 32--36\% for Pthreads,
+25--69\% for OpenMP, and 21--62\% for MPI on public4, newblue5\_z16, and
+newblue7. All three versions synchronize once per net or per window, and
+most nets carry almost no work: on newblue5, only 6.26\% of the nets have 16
+or more candidates, yet they account for 96.28\% of the candidate evaluations.
+Synchronizing on every other net is nearly pure overhead, which is why the
+\texttt{\_z16} filter helps OpenMP and MPI so much.
+
+MPI exposes this cost directly. Table~\ref{tab:allreduce} shows that one
+\texttt{Allreduce} takes only microseconds, but with up to a million nets it
+reaches 12--26\% of rank~0's pre-routing time at 6 ranks.
+
+\begin{table}[t]
+  \caption{MPI collective cost per net (built-in counters).}
+  \label{tab:allreduce}
+  \small
+  \begin{tabular}{rrr}
+    \toprule
+    Ranks & $\mu$s per \texttt{Allreduce} & Share of rank-0 time \\
+    \midrule
+    2  & 0.4     & 3--6\% \\
+    6  & 1.2--1.8 & 12--26\% \\
+    12 & 2.2--3.1 & 19--38\% \\
+    \bottomrule
+  \end{tabular}
+\end{table}
+
+The Pthreads design choices target the same cost. On public4 with 6 threads,
+a \texttt{pthread\_barrier} per net took 752~ms, slower than one thread
+(677~ms), because a futex wake-up costs tens of microseconds; the spin pool
+took 345~ms. With speculative batching, 1--5\% of nets conflict (6.3\% on
+newblue7), and only 0.1--0.9\% actually change their route on recompute. A
+grain of 256--1024 edge evaluations per thread and a window of 16--128 nets
+performed best; a window of 1024 raised conflicts to about 20\%.
+
+\subsection{Load Balance and Scheduling}
+All Z candidates of a net have the same length $W+H$, so splitting candidates
+is naturally balanced. In Pthreads, static, cyclic, and dynamic splits gave
+345, 349, and 339~ms on public4, within noise. In OpenMP,
+\texttt{schedule(static,1)} stayed within about $\pm$4\% of
+\texttt{static} on most cases, while \texttt{dynamic,1} (+6--13\%),
+\texttt{guided} (+6--17\%), and \texttt{dynamic,8} (+10--29\%) were slower on
+every medium and large case: a net's evaluation lasts only microseconds, so
+dynamic scheduling adds overhead without a balance gain.
+
+The imbalance we found is in the overflow scan. Splitting nets by index gives
+equal counts but not equal work, because path lengths differ; on newblue7 the
+slowest block has 1.6\x{} the average work, which costs 119~ms of waiting.
+
+%% ---------------------------------------------------------------------------
+\section{Related Work}
+
+\textbf{Pattern routing in global routers.} Pattern routing was analyzed by
+Kastner et al.~\cite{kastner2002pattern}, and FastRoute~\cite{pan2007fastroute2,pan2012fastroute}
+uses L/Z patterns to build a congestion-aware initial solution before
+rip-up and reroute. Our baseline follows the same structure. These works aim
+at routing quality; we keep the quality fixed and study only how to run the
+same algorithm faster.
+
+\textbf{Multithreaded CPU routing.} NCTU-GR~2.0~\cite{liu2013nctugr}
+parallelizes routing across nets with a task-based scheme and handles
+collisions between concurrently routed nets. Parallelism across nets scales
+better than ours, but the routed result may differ from a sequential run.
+We instead parallelize within a net and, in Pthreads, across nets only when a
+conflict check proves the result is unchanged.
+
+\textbf{GPU routing.} FastGR~\cite{liu2023fastgr} runs pattern routing on a
+GPU with a CPU--GPU task-graph scheduler, and InstantGR~\cite{xiao2026instantgr}
+parallelizes 3D global routing on GPUs at scale. Both batch many nets to fill
+the GPU, which changes the processing order. Our work is CPU-only, targets
+2D two-pin pattern routing, and reproduces the sequential output exactly.
+
+\textbf{Deterministic speculative parallelism.} Deterministic
+Galois~\cite{nguyen2014galois} runs irregular programs speculatively with a
+deterministic schedule that does not depend on the thread count, but that
+schedule is not the sequential order. Our speculative batching is a
+domain-specific instance: bounding boxes give a cheap conflict test, and
+committing in the original order makes the result identical to the
+sequential program, not only deterministic.
+
+%% ---------------------------------------------------------------------------
+\section{Contributions of Each Member}
+%% TODO (team): each member please confirm or edit your own line.
+\begin{description}
+  \item[Hsi-Min Hsiao (Pthreads).] Pthreads version: sequential tuning,
+    spin thread pool, speculative batching, parallel overflow scan,
+    profiling, and the Pthreads parameter studies; benchmarking of all three
+    versions on compute nodes and the comparison analysis.
+  \item[Kai-Hsin Chen (OpenMP).] OpenMP version: flattened candidate loop,
+    thread-local bests with a \texttt{critical} merge and (cost, index)
+    tie-breaking, the schedule comparison, and the OpenMP benchmark data.
+  \item[Chin-Yu Yang (MPI).] The sequential baseline router; MPI version with
+    replicated data, cyclic distribution, and \texttt{Allreduce} with
+    \texttt{MINLOC}; communication-overhead profiling; the ISPD~2008 test cases and
+    the candidate-distribution analysis.
+\end{description}
+
+%% ---------------------------------------------------------------------------
+\section{Conclusions}
+
+We parallelized the pre-routing stage of a global router with three
+programming models under one rule: evaluate a net's candidates in parallel,
+then commit nets in the original order. All three versions produce output
+byte-identical to the sequential router. On a 6-core CPU, OpenMP (the smallest
+change) reaches 4.1\x{} and MPI 3.7\x{} on heavy nets; Pthreads, with sequential
+tuning, a spin pool, speculative batching, and a parallel overflow scan, is
+3.4--9.6\x{} faster than the original.
+
+Three lessons stand out. (1) The work handed out per synchronization decides
+the speedup: heavy nets scale in every version and tiny nets in none.
+(2) Optimize the sequential code first, and always state the baseline behind
+a speedup. (3) Profile before parallelizing: 97\% of reroute time was a scan,
+not the Z evaluation we set out to parallelize.
+
+Future work includes bringing speculative batching and the parallel scan to
+the OpenMP and MPI versions, balancing the overflow scan by path length,
+overlapping the ordered commit with the next window's evaluation, and
+evaluating larger and 3D benchmarks.
+
+\bibliographystyle{ACM-Reference-Format}
+\bibliography{references}
+
+\end{document}
