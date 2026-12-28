@@ -98,7 +98,7 @@ def main():
         parser.error("Ranks and runs must be positive")
     workers = sorted(set(args.ranks) | {1})
     cases = list(dict.fromkeys(args.cases))
-    binary = args.bins.resolve() / "hw4_mpi"
+    binary = args.bins.resolve() / "main_mpi"
     root = args.bins.resolve().parent
     if not (root / "testcase").is_dir():
         root = Path(__file__).resolve().parents[1]

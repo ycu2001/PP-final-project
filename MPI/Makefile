@@ -1,5 +1,5 @@
 BIN_DIR ?= ../bin
-MPI_TARGET ?= $(BIN_DIR)/hw4_mpi
+MPI_TARGET ?= $(BIN_DIR)/main_mpi
 
 MPICXX ?= mpicxx
 CXXFLAGS ?= -O2 -Wall -Wextra

@@ -63,7 +63,7 @@ See the report for the full analysis.
 │   ├── tests/  experiments/  tools/  results/
 ├── MPI/                         MPI router
 │   ├── main_mpi.cpp             candidate evaluation and global path selection
-│   ├── Makefile                 builds bin/hw4_mpi
+│   ├── Makefile                 builds bin/main_mpi
 │   ├── benchmark_balance.py     rank scaling and MPI_Allreduce timings
 │   └── README.md                usage notes in Chinese
 ├── src_kai/                     another sequential router from a member's course
@@ -115,7 +115,7 @@ make -C src_origin
 make -C MPI
 mkdir -p output
 ./bin/hw4 testcase/public1.txt output/public1_seq.out
-mpirun -np 2 ./bin/hw4_mpi testcase/public1.txt output/public1_mpi.out cyclic
+mpirun -np 2 ./bin/main_mpi testcase/public1.txt output/public1_mpi.out cyclic
 cmp output/public1_seq.out output/public1_mpi.out
 ```
 

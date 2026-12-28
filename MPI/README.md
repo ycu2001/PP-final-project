@@ -9,7 +9,7 @@
 ```sh
 make -C MPI
 mkdir -p output
-mpirun -np 2 ./bin/hw4_mpi testcase/public1.txt output/public1.out cyclic
+mpirun -np 2 ./bin/main_mpi testcase/public1.txt output/public1.out cyclic
 ```
 
 `-np 2` 啟動兩個 MPI 行程。程式依序接受輸入檔、輸出檔及選填的排程模式。所有 rank 都需要能讀取輸入檔。
@@ -25,7 +25,7 @@ mpirun -np 2 ./bin/hw4_mpi testcase/public1.txt output/public1.out cyclic
 執行上述範例後，再用單一 rank 執行同一份測資。
 
 ```sh
-mpirun -np 1 ./bin/hw4_mpi testcase/public1.txt output/public1_single.out
+mpirun -np 1 ./bin/main_mpi testcase/public1.txt output/public1_single.out
 cmp output/public1_single.out output/public1.out
 ```
 

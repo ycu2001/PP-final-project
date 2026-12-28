@@ -891,7 +891,7 @@ bool Router::writeOutput(const std::string &path) {
 static int runRouter(int argc, char **argv, int rank, int rankCount, CollectiveStats &stats) {
     if (argc < 3) {
         if (rank == 0) {
-            std::cerr << "Usage: hw4_mpi <input_file> <output_file> [cyclic|block|adaptive]\n";
+            std::cerr << "Usage: main_mpi <input_file> <output_file> [cyclic|block|adaptive]\n";
         }
         return 1;
     }
