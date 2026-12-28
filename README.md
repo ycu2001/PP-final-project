@@ -66,17 +66,18 @@ See the report for the full analysis.
 │   ├── Makefile                 builds bin/main_mpi
 │   ├── benchmark_balance.py     rank scaling and MPI_Allreduce timings
 │   └── README.md                usage notes
-├── src_kai/                     another sequential router from a member's course
-│                                assignment (not used in the final evaluation)
+├── OpenMP/                      OpenMP router
+│   ├── src/                     source code (`main_omp.cpp`) and Makefile
+│   ├── run_all.sh               batch runs for public and ISPD cases
+│   ├── results/                 schedule study data
+│   └── README.md                usage notes
 └── testcase/                    public1–4 and ispd08.zip (ISPD 2008 cases as two-pin nets)
 ```
 
-<!-- TODO (Kai-Hsin): add the OpenMP folder here once uploaded. -->
-
 ## Build and run
 
-Requirements: Linux, GCC with C++17 and pthreads (we used GCC 12.2), Python 3 for the
-experiment scripts.
+Requirements: Linux, GCC with C++17, pthreads, and OpenMP (we used GCC 12.2), Python 3
+for the experiment scripts.
 
 ```bash
 # Sequential baseline -> bin/serial
@@ -143,6 +144,29 @@ The script overwrites two files in the repository root.
   `MPI_Allreduce` for each rank in each run.
 
 See [MPI/README.md](MPI/README.md) for additional examples in Chinese.
+
+### OpenMP
+
+Each net is still committed in the original order. OpenMP parallelizes only the
+Z-shape candidate evaluation of that net: threads split the candidates, each thread
+keeps a local best `(cost, index)`, and the original tie-breaking selects the path.
+
+The thread count is compiled into `OpenMP/src/main_omp.cpp` (`num_threads(6)`).
+Run these commands from the **repository root** to compare the OpenMP router with
+the sequential baseline. If the files match, `cmp` exits silently.
+
+```bash
+make -C src_origin
+make -C OpenMP/src
+mkdir -p output
+./bin/serial testcase/public1.txt output/public1_seq.out
+./OpenMP/hw4 testcase/public1.txt output/public1_omp.out
+cmp output/public1_seq.out output/public1_omp.out
+```
+
+`make -C OpenMP/src` writes the executable to `OpenMP/hw4`. To change the thread
+count, edit `num_threads` in `OpenMP/src/main_omp.cpp` and rebuild. Batch runs and
+log naming are described in [`OpenMP/README.md`](OpenMP/README.md).
 
 ## Building the report
 
