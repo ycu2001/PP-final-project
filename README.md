@@ -79,10 +79,10 @@ Requirements: Linux, GCC with C++17 and pthreads (we used GCC 12.2), Python 3 fo
 experiment scripts.
 
 ```bash
-# Sequential baseline -> bin/hw4
+# Sequential baseline -> bin/serial
 make -C src_origin
 mkdir -p output
-./bin/hw4 testcase/public1.txt output/public1.out
+./bin/serial testcase/public1.txt output/public1.out
 
 # Pthreads version -> Pthread/bin/hw4_pthread (run from Pthread/)
 cd Pthread
@@ -114,7 +114,7 @@ the sequential baseline. If the files match, `cmp` exits silently.
 make -C src_origin
 make -C MPI
 mkdir -p output
-./bin/hw4 testcase/public1.txt output/public1_seq.out
+./bin/serial testcase/public1.txt output/public1_seq.out
 mpirun -np 2 ./bin/main_mpi testcase/public1.txt output/public1_mpi.out cyclic
 cmp output/public1_seq.out output/public1_mpi.out
 ```

@@ -1,18 +1,18 @@
 #!/bin/bash
 # Correctness suite: the pthread router must produce byte-identical output to
-# the original sequential router (src_yang) under every configuration, and the
+# the original sequential router (src_origin) under every configuration, and the
 # per-net --check (re-evaluation with the original algorithm) must report 0
 # mismatches.  Run from the Pthread/ folder on a compute node:
 #   module load pp
 #   run -c 12 -- bash tests/run_tests.sh
 set -u
 ROOT=$(pwd)          # Pthread/
-REPO=$(cd .. && pwd)  # repository root (src_yang, testcase)
-ORIG=$REPO/bin/hw4
+REPO=$(cd .. && pwd)  # repository root (src_origin, testcase)
+ORIG=$REPO/bin/serial
 PAR=$ROOT/bin/hw4_pthread
 GEN=$ROOT/tools/gen_synth.py
 for f in "$ORIG" "$PAR" "$GEN"; do
-    [ -e "$f" ] || { echo "missing $f (run make in src_yang and src_yang_pthread)"; exit 1; }
+    [ -e "$f" ] || { echo "missing $f (run make in src_origin and src_yang_pthread)"; exit 1; }
 done
 WORK=$(mktemp -d "${TMPDIR:-/tmp}/zroute_tests.XXXXXX")
 trap 'rm -rf "$WORK"' EXIT
@@ -60,7 +60,7 @@ for input in "${CASES[@]}"; do
         if "$PAR" "$input" "$WORK/par.out" $cfg > /dev/null && cmp -s "$WORK/ref.out" "$WORK/par.out"; then
             pass=$((pass + 1))
         else
-            echo "FAIL $name [$cfg]: output differs from src_yang"
+            echo "FAIL $name [$cfg]: output differs from src_origin"
             fail=$((fail + 1))
         fi
     done

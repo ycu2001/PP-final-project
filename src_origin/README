@@ -5,7 +5,7 @@
 1.  `cd src/`
 
 2.  Run `make` to compile the program.  
-    This will create the executable file ****`hw4`**** in the `bin/` directory.
+    This will create the executable file ****`serial`**** in the `bin/` directory.
 3.  Run `make clean` to remove the executable and all object files.
 
 
@@ -14,7 +14,7 @@
 The program must be run with three arguments: input txt, and output out.
 
 Command Format:
-`./hw4 <input file> <output file>`
+`./serial <input file> <output file>`
 
 Example:
-`$./hw4 ../testcase/public1.txt ../output/public1.out`
+`$./serial ../testcase/public1.txt ../output/public1.out`

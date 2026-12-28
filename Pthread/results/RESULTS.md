@@ -125,7 +125,7 @@ pre-routing 每個設定 5 次、整支程式 3 次，取中位數。
 **正確性**：
 - 每個測資的 18 種 pre-routing 設定，checksum 都只有一種。
 - `--check`（6 threads）逐條 net 和原演算法比對：4 個測資的 mismatch 都是 0。
-- 整支程式的輸出檔：1、6、12 threads 都和原版 `bin/hw4` 逐位元組相同。
+- 整支程式的輸出檔：1、6、12 threads 都和原版 `bin/serial` 逐位元組相同。
 
 **Pre-routing（ms）**
 

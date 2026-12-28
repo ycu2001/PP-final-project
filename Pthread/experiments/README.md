@@ -16,13 +16,13 @@
 
 ## 需要複製的檔案
 
-整個 repository（`src_yang/`、`testcase/`、`Pthread/`）。testcase 約 25 MB（不含 ISPD08）。
+整個 repository（`src_origin/`、`testcase/`、`Pthread/`）。testcase 約 25 MB（不含 ISPD08）。
 `bin/`、`Pthread/bin/`、`Pthread/output/` 不用複製，因為會重新產生。
 
 ## 步驟
 
 ```bash
-make -C src_yang                                   # 在 repository 根目錄：產生 bin/hw4（原版）
+make -C src_origin                                   # 在 repository 根目錄：產生 bin/serial（原版）
 cd Pthread                                          # 以下都在 Pthread/ 底下執行
 make -C src_yang_pthread                            # 產生 Pthread/bin/hw4_pthread
 lscpu > results/machine.txt; g++ --version >> results/machine.txt   # 記錄硬體

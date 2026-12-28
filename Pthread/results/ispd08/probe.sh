@@ -20,7 +20,7 @@ done
 # Full flow (original vs pthread) only on the small cases first; byte compare outputs.
 for c in ispd08_newblue5_z16 ispd08_newblue7_z16; do
   in=$T/$c.txt
-  run "$c FULL original" 400 ../bin/hw4 $in $W/$c.orig
+  run "$c FULL original" 400 ../bin/serial $in $W/$c.orig
   run "$c FULL pthread t6" 400 $B/hw4_pthread $in $W/$c.pt -t 6
   cmp $W/$c.orig $W/$c.pt && echo "[cmp] $c IDENTICAL" || echo "[cmp] $c DIFFER"
   ls -la $W/$c.orig $W/$c.pt; rm -f $W/$c.orig $W/$c.pt

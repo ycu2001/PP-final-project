@@ -22,9 +22,9 @@ import tempfile
 import time
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))  # Pthread/
-REPO = os.path.dirname(ROOT)  # repository root: src_yang, testcase, bin/hw4
+REPO = os.path.dirname(ROOT)  # repository root: src_origin, testcase, bin/serial
 PAR = os.path.join(ROOT, "bin", "hw4_pthread")
-ORIG = os.path.join(REPO, "bin", "hw4")
+ORIG = os.path.join(REPO, "bin", "serial")
 GEN = os.path.join(ROOT, "tools", "gen_synth.py")
 PUBLIC = {f"public{i}": os.path.join(REPO, "testcase", f"public{i}.txt") for i in range(1, 5)}
 # 2-pin nets extracted from the ISPD 2008 global-routing benchmarks (testcase/ispd08_*.txt).

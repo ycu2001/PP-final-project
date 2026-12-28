@@ -1,10 +1,10 @@
 #!/bin/bash
-# Benchmark the pthread router against the original src_yang router.
+# Benchmark the pthread router against the original src_origin router.
 # Run on a compute node from the Pthread/ folder, e.g.
 #   module load pp
 #   run -c 12 -- bash src_yang_pthread/bench.sh public4 "-t 1" "-t 2" "-t 4" "-t 8" "-t 12"
 # Each configuration is run REPEAT times; the median of each metric is printed.
-# The special configuration "orig" runs the original sequential ../bin/hw4.
+# The special configuration "orig" runs the original sequential ../bin/serial.
 set -u
 CASE=$1
 shift
@@ -27,7 +27,7 @@ for cfg in "$@"; do
         log=$OUTDIR/log
         out=$OUTDIR/$CASE.out
         if [ "$cfg" = orig ]; then
-            ../bin/hw4 "$IN" "$out" > "$log"
+            ../bin/serial "$IN" "$out" > "$log"
             zs+=(NA)
         else
             # shellcheck disable=SC2086

@@ -838,7 +838,7 @@ bool Router::writeOutput(const std::string &path) {
 
 int main(int argc, char **argv) {
     if (argc < 3) {
-        std::cerr << "Usage: hw4 <input_file> <output_file>\n";
+        std::cerr << "Usage: serial <input_file> <output_file>\n";
         return 1;
     }
     StageTimer totalTimer("Total execution");

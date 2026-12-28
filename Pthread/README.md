@@ -1,8 +1,8 @@
 # Pthread: Pthreads Parallelization of Pre-Routing (Hsi-Min Hsiao)
 
-This version parallelizes the pre-routing stage of `src_yang` (initial Z routing plus
+This version parallelizes the pre-routing stage of `src_origin` (initial Z routing plus
 four rounds of Z reroute) with Pthreads. Nets are still committed in the original
-order, so the **output is byte-identical to the original `src_yang`**.
+order, so the **output is byte-identical to the original `src_origin`**.
 
 ## Approach
 
@@ -44,7 +44,7 @@ Run the commands below from `Pthread/`. Test cases are read from the repository'
 `../testcase/`.
 
 ```bash
-make -C ../src_yang            # original program -> ../bin/hw4 (reference for correctness)
+make -C ../src_origin            # original program -> ../bin/serial (reference for correctness)
 make -C src_yang_pthread       # Pthreads version -> bin/hw4_pthread
 mkdir -p output
 ./bin/hw4_pthread ../testcase/public4.txt output/public4.out -t 6
