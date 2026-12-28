@@ -61,12 +61,17 @@ See the report for the full analysis.
 │   ├── src_yang_pthread/        source code and Makefile
 │   ├── METHOD.md                design notes
 │   ├── tests/  experiments/  tools/  results/
+├── MPI/                         MPI router
+│   ├── main_mpi.cpp             candidate evaluation and global path selection
+│   ├── Makefile                 builds bin/hw4_mpi
+│   ├── benchmark_balance.py     rank scaling and MPI_Allreduce timings
+│   └── README.md                usage notes in Chinese
 ├── src_kai/                     another sequential router from a member's course
 │                                assignment (not used in the final evaluation)
 └── testcase/                    public1–4 and ispd08.zip (ISPD 2008 cases as two-pin nets)
 ```
 
-<!-- TODO (Kai-Hsin, Chin-Yu): add the OpenMP and MPI folders here once uploaded. -->
+<!-- TODO (Kai-Hsin): add the OpenMP folder here once uploaded. -->
 
 ## Build and run
 
@@ -93,6 +98,51 @@ Z candidates).
 
 More options and how to reproduce every experiment: [`Pthread/README.md`](Pthread/README.md)
 and [`Pthread/experiments/README.md`](Pthread/experiments/README.md).
+
+### MPI
+
+Each rank reads the same input and maintains its own congestion map. For each
+net evaluated in parallel, ranks use `MPI_Allreduce` with `MPI_MINLOC` to select
+the lowest-cost path. The lowest candidate index wins ties, so all ranks apply
+the same update. Only rank 0 writes the output.
+
+Install an MPI implementation that provides `mpicxx` and `mpirun` (e.g., Open MPI).
+Run these commands from the **repository root** to compare two MPI ranks with
+the sequential baseline. If the files match, `cmp` exits silently.
+
+```bash
+make -C src_origin
+make -C MPI
+mkdir -p output
+./bin/hw4 testcase/public1.txt output/public1_seq.out
+mpirun -np 2 ./bin/hw4_mpi testcase/public1.txt output/public1_mpi.out cyclic
+cmp output/public1_seq.out output/public1_mpi.out
+```
+
+The optional final argument controls how ranks divide the candidates.
+`cyclic` (default) assigns them round-robin. `block` assigns contiguous ranges.
+`adaptive` uses cyclic scheduling when there are at least two candidates per
+rank on average. Otherwise, each rank evaluates all candidates locally.
+
+#### MPI benchmark
+
+Use Python 3.6+ to benchmark cyclic scheduling. This example runs each
+configuration five times and checks that output hashes agree across runs
+and rank counts for each case.
+
+```bash
+python3 MPI/benchmark_balance.py ./bin --cases public1 public4 --ranks 1 2 4 6 --runs 5
+```
+
+The script overwrites two files in the repository root.
+
+- `mpi_allreduce.csv` summarizes timings and speedups relative to one rank.
+  The `threads` column counts MPI ranks. `total_ms` covers initial Z routing
+  and Z rerouting on rank 0.
+- `mpi_allreduce_raw.csv` records the call count and time spent in
+  `MPI_Allreduce` for each rank in each run.
+
+See [MPI/README.md](MPI/README.md) for additional examples in Chinese.
 
 ## Building the report
 
