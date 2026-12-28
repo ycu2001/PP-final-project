@@ -65,7 +65,7 @@ See the report for the full analysis.
 │   ├── main_mpi.cpp             candidate evaluation and global path selection
 │   ├── Makefile                 builds bin/main_mpi
 │   ├── benchmark_balance.py     rank scaling and MPI_Allreduce timings
-│   └── README.md                usage notes in Chinese
+│   └── README.md                usage notes
 ├── src_kai/                     another sequential router from a member's course
 │                                assignment (not used in the final evaluation)
 └── testcase/                    public1–4 and ispd08.zip (ISPD 2008 cases as two-pin nets)
