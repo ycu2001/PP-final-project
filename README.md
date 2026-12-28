@@ -23,7 +23,7 @@ sequential router.
 |---|---|
 | Hsi-Min Hsiao | Pthreads version, profiling, cross-version benchmarking |
 | Kai-Hsin Chen | OpenMP version, schedule study |
-| Chin-Yu Yang | Sequential baseline router (`src_yang`), MPI version, ISPD 2008 test cases |
+| Chin-Yu Yang | Sequential baseline router (`src_origin`), MPI version, ISPD 2008 test cases |
 
 ## Key results
 
@@ -56,7 +56,7 @@ See the report for the full analysis.
 .
 ├── PP_Final_Report_Team23.pdf   final report (ACM sigconf)
 ├── report/                      LaTeX source of the report (main.tex, references.bib, figures/)
-├── src_yang/                    sequential baseline router (the program we parallelize)
+├── src_origin/                    sequential baseline router (the program we parallelize)
 ├── Pthread/                     Pthreads version, tests, experiments, and results
 │   ├── src_yang_pthread/        source code and Makefile
 │   ├── METHOD.md                design notes
@@ -75,7 +75,7 @@ experiment scripts.
 
 ```bash
 # Sequential baseline -> bin/hw4
-make -C src_yang
+make -C src_origin
 mkdir -p output
 ./bin/hw4 testcase/public1.txt output/public1.out
 
