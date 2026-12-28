@@ -1,0 +1,4 @@
+*.out
+*.err
+hw4
+log/*
